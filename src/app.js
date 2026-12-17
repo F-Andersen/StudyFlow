@@ -110,7 +110,13 @@ const topic = (e, s) =>
     gym: "Тренування",
     other: "Власний план",
   }[e.k];
+function needsPlan() {
+  return db.blank && !Object.keys(db).some((k) => /^(d|w|rules)\./.test(k));
+}
 function hero() {
+  if (needsPlan())
+    return `<section class="hero setupHero"><div class="kicker">ПЕРШИЙ КРОК</div><h2>Склади свій тиждень</h2><p>Для регулярних занять налаштуй шаблон.</p>${btn("template", "Редагувати шаблон", "soft")}${cat}</section>`;
+
   const a = plan(sel),
     c = a.filter((e) => done(sel, e)).length,
     spent = a.reduce((n, e) => n + seconds(sel + "~" + e.id), 0);
@@ -169,7 +175,7 @@ function calendar() {
  <section class="gridbox card"><div class="grid ${mode}">${mini ? shortdays.map((n) => '<div class="dw">' + n + "</div>").join("") : ""}${dates.map((s) => dateCell(s, mini)).join("")}</div>
  <div class="summary"><div class="row"><strong>${mini ? "За місяць" : "За тиждень"}</strong><span>${weekly.filter((e) => e.ok).length} з ${weekly.length} виконано</span>${meter(weekly.filter((e) => e.ok).length, weekly.length)}<span class="sumTime">${fmt(weekly.reduce((a, e) => a + e.len, 0))} у плані</span></div>${btn("template", ic("edit", 16) + "Редагувати шаблон", "plain")}</div></section>
  <div class="below"><section class="card plan"><div class="line"><div><h2>${sel === today() ? "План на сьогодні" : dnames[week(sel)]}<span class="date">${longDay(sel)}</span></h2></div>${btn("daymenu", ic("dots", 22), "icon", "", "Змінити навантаження")}</div>
- ${list.length ? list.map((e) => daily(e, sel)).join("") : `<div class="empty">${sleepy}<h3>Вільний день</h3><p>Можна відпочити або додати коротке заняття.</p>${btn("add", "Додати заняття", "soft", sel)}</div>`}</section>${hero()}</div>`;
+ ${list.length ? list.map((e) => daily(e, sel)).join("") : `<div class="empty">${sleepy}${needsPlan() ? "<h3>Поки немає занять</h3><p>Обери дату й додай перше заняття.</p>" : "<h3>Вільний день</h3><p>Можна відпочити або додати коротке заняття.</p>"}${btn("add", "Додати заняття", "soft", sel)}</div>`}</section>${hero()}</div>`;
 }
 function daily(e, s) {
   let id = s + "~" + e.id,
