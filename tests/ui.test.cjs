@@ -1,0 +1,74 @@
+const {test,before}=require('node:test')
+const assert=require('node:assert/strict')
+const {JSDOM,VirtualConsole}=require('jsdom')
+const {monday,add,day}=require('../src/calendar.js')
+const thisMonday=monday(day(new Date()))
+let html
+before(async()=>{html=(await import('../scripts/build.mjs')).build()})
+function load(t,saved){
+ let errors=[]
+ const console=new VirtualConsole()
+ console.on('jsdomError',e=>errors.push(e.cause||e.detail||e))
+ const dom=new JSDOM(html,{
+ url:'https://calendar.test',runScripts:'dangerously',virtualConsole:console,
+ beforeParse(w){
+ w.confirm=()=>true
+ if(saved)w.localStorage.setItem('studyflow.calendar.v1',saved)
+ w.HTMLDialogElement.prototype.showModal=function(){this.open=true}
+ w.HTMLDialogElement.prototype.close=function(){this.open=false}
+ }})
+ t.after(()=>{dom.window.close();assert.deepEqual(errors,[])})
+ const doc=dom.window.document
+ const q=s=>doc.querySelector(s)
+ function click(s){const el=q(s);assert.ok(el,s);el.click()}
+ function act(action,id){click('[data-a="'+action+'"]'+(id===undefined?'':'[data-id="'+id+'"]'))}
+ function submit(fields={}){
+ const form=q('dialog form')
+ for(const [k,v] of Object.entries(fields))form.elements.namedItem(k).value=v
+ form.requestSubmit()
+ }
+ function snapshot(){return dom.window.localStorage.getItem('studyflow.calendar.v1')}
+ return {q,click,act,submit,snapshot,w:dom.window}
+}
+test('offline build renders, switches month and keeps the selected day',t=>{
+ const {q,act}=load(t)
+ assert.ok(q('.week'))
+ act('pick',thisMonday);act('mode','month')
+ assert.equal(q('.month .selected').dataset.id,thisMonday)
+ act('mode','week');act('next')
+ assert.equal(q('.selected').dataset.id,add(thisMonday,7))
+ act('prev')
+ assert.equal(q('.selected').dataset.id,thisMonday)
+ assert.ok(!q('script[src],link[rel=stylesheet]'))
+})
+test('new lesson persists as text only and can be edited, moved and deleted',t=>{
+ const s=add(thisMonday,6),to=add(s,7)
+ const {act,submit,q,snapshot}=load(t)
+ act('add',s);submit({title:'<img src=x>',time:'09:45',len:'35',note:'Тема №1'})
+ assert.equal(q('.plan .task .grow b').textContent,'<img src=x>')
+ assert.equal(q('.plan img'),null)
+ let restored=load(t,snapshot())
+ restored.act('pick',s);restored.click('.taskinfo')
+ restored.submit({title:'Зміна плану',s:to})
+ assert.equal(restored.q('.selected').dataset.id,to)
+ assert.match(restored.q('.taskinfo').textContent,/Зміна плану/)
+ restored.click('.taskinfo');restored.act('del')
+ assert.equal(restored.q('.taskinfo'),null)
+ restored.act('prev');assert.equal(restored.q('.taskinfo'),null)
+})
+test('overlapping dates leave both the old plan and the pending input intact',t=>{
+ const {act,click,submit,q}=load(t)
+ act('pick',thisMonday);click('.taskinfo')
+ submit({s:add(thisMonday,1),time:'10:00'})
+ assert.match(q('#issue').textContent,/зайнятий/)
+ assert.ok(q('dialog').open)
+ act('close')
+ assert.match(q('.taskinfo').textContent,/JavaScript/)
+})
+test('checking a lesson affects only its own date and can be undone',t=>{
+ const {act,click,q}=load(t);act('pick',thisMonday)
+ click('.task .checkbox');assert.ok(q('.task.checked'))
+ act('next');assert.equal(q('.task.checked'),null)
+ act('prev');click('.task .checkbox');assert.equal(q('.task.checked'),null)
+})
+
