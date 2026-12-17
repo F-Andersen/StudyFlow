@@ -102,7 +102,7 @@ const EnglishUI = (() => {
     document.documentElement.scrollTop = 0;
   }
   function nav() {
-    return `<nav class="tabs" aria-label="Розділи">${btn("en-calendar", ic("cal") + "Календар", screen === "calendar" ? "active" : "")}${btn("en-course", ic("book") + "Англійська", screen !== "calendar" ? "active" : "")}</nav>`;
+    return `<nav class="tabs" aria-label="Розділи">${btn("en-calendar", ic("cal") + "Календар", screen === "calendar" ? "active" : "")}${btn("en-course", ic("book") + "Англійська", !["calendar", "maps"].includes(screen) ? "active" : "")}${btn("map-all", ic("route") + "Дорожні карти", screen === "maps" ? "active" : "")}</nav>`;
   }
   function catalog() {
     let l = active(),
@@ -180,12 +180,14 @@ const EnglishUI = (() => {
     return `<div class="card en-list"><div class="line wrap-en"><h2>Британська вимова · IPA</h2>${speed()}</div><p>Між скісними рисками записані звуки. Кнопка динаміка відтворює слово цілком. Для озвучення потрібен англійський голос на пристрої. Акцент голосу може відрізнятися від транскрипції.</p><div class="phonics">${EnglishSounds.map((s) => `<div><div class="wordrow"><b class="symbol">${s.symbol}</b><div class="grow"><b lang="en">${s.en}</b> ${ipa(s)}<small>${s.ua}</small></div>${sound(s)}</div><p>${s.hint}</p></div>`).join("")}</div></div>`;
   }
   function page() {
+    if (screen === "maps") return Roadmaps.page();
     if (screen === "lesson") return lessonPage();
     if (screen === "finish") return summary();
     if (screen === "review") return reviewPage();
     return `<div class="toolbar englishBar"><h1>Англійська <span>A1</span></h1><div class="switch">${sections.map(([key, title]) => btn("en-" + key, title, screen === key ? "on" : "")).join("")}</div></div>${screen === "dictionary" ? dictionary() : screen === "sounds" ? sounds() : catalog()}`;
   }
   function front() {
+    if (screen === "maps") return Roadmaps.attach();
     if (screen === "dictionary" && $("#wordcount"))
       $("#wordcount").textContent = filtered().length;
     if ($("#spellForm"))
@@ -566,5 +568,6 @@ const EnglishUI = (() => {
     leave,
     isOpen: () => screen !== "calendar",
     topic: () => active().title,
+    completeCount: () => Object.keys(state.finished).length,
   };
 })();

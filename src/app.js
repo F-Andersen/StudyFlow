@@ -102,6 +102,7 @@ const plan = (s) =>
   done = (s, e) => !!get("done." + s + "." + e.id);
 const topic = (e, s) =>
   e.note ||
+  Roadmaps.title(e) ||
   {
     js: "Веб і JavaScript",
     en: get("studied." + s + "~" + e.id, EnglishUI.topic()),
@@ -180,15 +181,15 @@ function calendar() {
 function daily(e, s) {
   let id = s + "~" + e.id,
     ok = done(s, e);
-  return `<div class="task ${ok ? "checked" : ""}">${btn("done", ok ? ic("check", 15) : "", "checkbox " + (ok ? "yes" : ""), id, ok ? "Зняти відмітку" : "Позначити виконаним")}${btn("open", badge(e.k) + `<span class="grow"><b>${esc(label(e))}</b><small>${esc(topic(e, s))}</small>${seconds(id) || db.active?.ref === id ? `<small class="spent" data-counter="${id}">${clock(seconds(id))}</small>` : ""}</span><span class="duration">${fmt(e.len)}<small>${e.time} – ${end(e)}</small></span>`, "taskinfo", id)}${ib("start", db.active?.ref === id ? "pause" : ok ? "repeat" : "play", db.active?.ref === id ? "Пауза" : ok ? "Знову розпочати заняття" : "Розпочати", id, "round" + (db.active?.ref === id ? " running" : ""))}</div>`;
+  return `<div class="task ${ok ? "checked" : ""}">${btn("done", ok ? ic("check", 15) : "", "checkbox " + (ok ? "yes" : ""), id, ok ? "Зняти відмітку" : "Позначити виконаним")}${btn("open", badge(e.k) + `<span class="grow"><b>${esc(label(e))}</b><small>${esc(topic(e, s))}</small>${seconds(id) || db.active?.ref === id ? `<small class="spent" data-counter="${id}">${clock(seconds(id))}</small>` : ""}</span><span class="duration">${fmt(e.len)}<small>${e.time} – ${end(e)}</small></span>`, "taskinfo", id)}${Roadmaps.route(e) ? ib("map-day", "route", "Дорожня карта · " + label(e), id, "icon map-day") : ""}${ib("start", db.active?.ref === id ? "pause" : ok ? "repeat" : "play", db.active?.ref === id ? "Пауза" : ok ? "Знову розпочати заняття" : "Розпочати", id, "round" + (db.active?.ref === id ? " running" : ""))}</div>`;
 }
 function item(ref) {
   let [s, id] = ref.split("~");
   return [s, plan(s).find((e) => e.id === id)];
 }
-function editEvent(s, e, idx) {
+function editEvent(s, e, idx, initial = {}) {
   let rec = idx !== undefined,
-    t = e || { k: "js", time: "18:00", len: 60 };
+    t = e || { k: "js", time: "18:00", len: 60, ...initial };
   pop(
     (rec ? dnames[idx] + " · " : "") +
       (e ? "Змінити заняття" : "Додати заняття"),
@@ -261,6 +262,10 @@ function editEvent(s, e, idx) {
     data.len = +data.len;
     data.title = data.title.trim();
     data.note = data.note.trim();
+    if (t.mapId && data.k === t.k && data.note === t.note) {
+      data.mapId = t.mapId;
+      data.topicId = t.topicId;
+    }
     let same = rec || s === dest;
     let a = (rec ? template(idx) : plan(dest)).filter(
       (r) => !e || !same || r.id !== e.id,
@@ -302,6 +307,7 @@ function boot() {
     if (!b) return;
     const a = b.dataset.a,
       id = b.dataset.id;
+    if (a.startsWith("map-")) return Roadmaps.action(a, id);
     if (a.startsWith("en-")) return EnglishUI.action(a, id, b);
     if (a === "now" && EnglishUI.isOpen()) {
       sel = today();
@@ -443,6 +449,7 @@ function toggleTimer(ref) {
 }
 function tick() {
   if (!db.active) return;
+  Roadmaps.tick();
   const ref = db.active.ref;
   const value = clock(seconds(ref));
   document.querySelectorAll("[data-counter]").forEach((n) => {
