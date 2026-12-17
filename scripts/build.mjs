@@ -20,11 +20,37 @@ export function build() {
       );
     })
     .join("");
-  const js = ["calendar", "icons", "app"]
-    .map((n) => read(n + ".js"))
-    .join("\n;\n");
+  const data = ["course", "sounds"]
+    .map((name) => {
+      const value = JSON.stringify(
+        JSON.parse(read("english/" + name + ".json")),
+      ).replaceAll("<", "\\u003c");
+      return (
+        "const " +
+        (name === "course" ? "EnglishCourse" : "EnglishSounds") +
+        "=" +
+        value +
+        ";"
+      );
+    })
+    .join("\n");
+  const js =
+    data +
+    [
+      "calendar",
+      "icons",
+      "app",
+      "english/engine",
+      "english/media",
+      "english/view",
+    ]
+      .map((n) => read(n + ".js"))
+      .join("\n;\n");
   return read("index.html")
-    .replace("/*STYLES*/", () => fonts + read("styles.css"))
+    .replace(
+      "/*STYLES*/",
+      () => fonts + read("styles.css") + read("english/styles.css"),
+    )
     .replace("/*CODE*/", () => js)
     .replace("<!--LICENSE-->", () => "<!--" + read("fonts/OFL.txt") + "-->");
 }
