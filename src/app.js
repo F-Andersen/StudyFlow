@@ -71,6 +71,8 @@ function set(k, v) {
   persist();
 }
 function render() {
+  // A timer pause or a calendar update also replaces the lesson controls.
+  EnglishUI.beforeRender();
   root.innerHTML = `<div class="wrap top">${btn("now", brand + "StudyFlow", "brand")}${EnglishUI.nav()}<div class="tools">${db.active ? btn("start", ic("pause", 16) + '<b data-counter="' + esc(db.active.ref) + '">' + clock(seconds(db.active.ref)) + "</b>", "soft running", db.active.ref, "Призупинити таймер") : " "}<span class="local">${ic("folder", 17)}${storage ? "На пристрої" : "Без збереження"}</span></div></div>`;
   main.innerHTML = EnglishUI.isOpen() ? EnglishUI.page() : calendar();
   if (EnglishUI.isOpen()) EnglishUI.front();

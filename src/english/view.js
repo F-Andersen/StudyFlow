@@ -93,7 +93,6 @@ const EnglishUI = (() => {
     state.ratings[w.id] = E.schedule(state.ratings[w.id], known, todayNumber());
   }
   function show(page) {
-    media.cleanup();
     dlg.close();
     screen = page;
     view = {};
@@ -333,7 +332,6 @@ const EnglishUI = (() => {
     if (retry) retry.answer = response;
     else attempt.responses[pos] = response;
     if (!response.correct && task.item.id) rate(task.item, false);
-    media.cleanup();
     save();
     render();
   }
@@ -556,6 +554,7 @@ const EnglishUI = (() => {
     }
   });
   return {
+    beforeRender: media.cleanup,
     nav,
     page,
     front,

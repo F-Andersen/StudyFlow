@@ -224,3 +224,69 @@ test("completed lessons open the saved result, remaining mistakes persist during
   a.act("learn", 1);
   assert.equal(a.q(".wordtitle strong").textContent, "Hello");
 });
+
+function speakingLesson(t) {
+  const state = E.blank();
+  const index = E.buildTasks(course[0], 7).findIndex((q) => q.type === "speak");
+  state.attempts[1] = { ...E.newAttempt(7), index };
+  const mic = { active: false, revoked: [] };
+  const page = load(t, { [englishKey]: state }, (w) => {
+    w.navigator.mediaDevices = {
+      async getUserMedia() {
+        mic.active = true;
+        return {
+          getTracks: () => [
+            {
+              stop() {
+                mic.active = false;
+              },
+            },
+          ],
+        };
+      },
+    };
+    w.MediaRecorder = class {
+      start() {
+        this.state = "recording";
+      }
+      stop() {
+        this.state = "inactive";
+        this.ondataavailable({ data: new w.Blob(["audio"]) });
+        w.queueMicrotask(() => this.onstop());
+      }
+    };
+    w.URL.createObjectURL = () => "blob:recording";
+    w.URL.revokeObjectURL = (url) => mic.revoked.push(url);
+    w.HTMLMediaElement.prototype.pause = () => {};
+  });
+  page.click('[data-a="pick"][data-id="' + monday(day(new Date())) + '"]');
+  page.click(".plan .task:has(.en) .round");
+  return { ...page, mic };
+}
+
+test("pausing the calendar timer during a dialogue releases the microphone", async (t) => {
+  const { mic, act, q, click } = speakingLesson(t);
+  assert.equal(mic.active, false);
+  act("record");
+  await new Promise(setImmediate);
+  assert.equal(mic.active, true);
+  click('header [data-a="start"]');
+  assert.equal(mic.active, false);
+  await new Promise(setImmediate);
+  assert.equal(q("#playback audio"), null);
+  assert.equal(q('[data-a="en-record"]').disabled, false);
+});
+
+test("a voice sample is available only for the current question", async (t) => {
+  const { mic, act, q } = speakingLesson(t);
+  act("record");
+  await new Promise(setImmediate);
+  act("record");
+  await new Promise(setImmediate);
+  assert.equal(mic.active, false);
+  assert.equal(q("#playback audio").src, "blob:recording");
+  act("sample");
+  act("next");
+  assert.deepEqual(mic.revoked, ["blob:recording"]);
+  assert.equal(q("#playback audio"), null);
+});
