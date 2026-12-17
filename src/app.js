@@ -40,10 +40,16 @@ let sel = today(),
 const key = "studyflow.calendar.v1";
 function restore() {
   try {
-    const saved = localStorage.getItem(key);
-    if (saved) return JSON.parse(saved);
+    const saved = Accounts.read(key);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      return Accounts.authenticated() && !Object.keys(parsed).length
+        ? { blank: true }
+        : parsed;
+    }
     // Keep edits made in the first local preview.
-    const old = JSON.parse(localStorage.getItem("studyflow.v2") || "{}");
+    const old = JSON.parse(Accounts.read("studyflow.v2") || "{}");
+    if (Accounts.enabled && !old.data) return { blank: true };
     return Object.fromEntries(
       Object.entries(old.data || {})
         .filter(([k]) => /^[dw]\./.test(k))
@@ -54,11 +60,11 @@ function restore() {
     return {};
   }
 }
-let db = restore();
+let db;
 const get = (k, f = null) => db[k] ?? f;
 function persist() {
   try {
-    localStorage.setItem(key, JSON.stringify(db));
+    Accounts.write(key, db);
     storage = true;
   } catch {
     storage = false;
@@ -73,15 +79,16 @@ function set(k, v) {
 function render() {
   // A timer pause or a calendar update also replaces the lesson controls.
   EnglishUI.beforeRender();
-  root.innerHTML = `<div class="wrap top">${btn("now", brand + "StudyFlow", "brand")}${EnglishUI.nav()}<div class="tools">${db.active ? btn("start", ic("pause", 16) + '<b data-counter="' + esc(db.active.ref) + '">' + clock(seconds(db.active.ref)) + "</b>", "soft running", db.active.ref, "Призупинити таймер") : " "}<span class="local">${ic("folder", 17)}${storage ? "На пристрої" : "Без збереження"}</span></div></div>`;
+  root.innerHTML = `<div class="wrap top">${btn("now", brand + "StudyFlow", "brand")}${EnglishUI.nav()}<div class="tools">${db.active ? btn("start", ic("pause", 16) + '<b data-counter="' + esc(db.active.ref) + '">' + clock(seconds(db.active.ref)) + "</b>", "soft running", db.active.ref, "Призупинити таймер") : " "}${Accounts.enabled ? Accounts.badge() : `<span class="local">${ic("folder", 17)}${storage ? "На пристрої" : "Без збереження"}</span>`}</div></div>`;
   main.innerHTML = EnglishUI.isOpen() ? EnglishUI.page() : calendar();
   if (EnglishUI.isOpen()) EnglishUI.front();
+  Accounts.attach();
 }
 function template(i, when = today()) {
   const versions = get("rules." + i, []);
   return (
     versions.findLast((entry) => entry.from <= when)?.slots ??
-    get("w." + i, defaults[i])
+    get("w." + i, db.blank ? [] : defaults[i])
   );
 }
 function updateTemplate(i, slots) {
@@ -282,6 +289,8 @@ function editEvent(s, e, idx) {
   };
 }
 function boot() {
+  db = restore();
+  EnglishUI.load();
   document.addEventListener("click", (ev) => {
     let b = ev.target.closest("[data-a]");
     if (!b) return;
@@ -331,7 +340,7 @@ function boot() {
     }
   }, 1000);
   window.addEventListener("storage", (e) => {
-    if (e.key === key) {
+    if (!Accounts.authenticated() && e.key === key) {
       if (dlg.open) {
         dlg.close();
         toast("Календар оновлено в іншій вкладці. Перевір зміни.");
