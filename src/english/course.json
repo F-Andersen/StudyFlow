@@ -1,0 +1,3010 @@
+[
+  {
+    "id": 1,
+    "title": "Перше знайомство",
+    "description": "Привітайся, представся й запитай, як справи.",
+    "grammar": "Дієслово to be",
+    "rule": "Коли називаєш себе, після I став am. З you вживай are, а з he, she, it — is. У розмові I am часто скорочують до I’m.",
+    "words": [
+      {
+        "id": "1.1",
+        "en": "Hello",
+        "ipa": "həˈləʊ",
+        "ua": "Привіт"
+      },
+      {
+        "id": "1.2",
+        "en": "Good morning",
+        "ipa": "ɡʊd ˈmɔːnɪŋ",
+        "ua": "Доброго ранку"
+      },
+      {
+        "id": "1.3",
+        "en": "Good evening",
+        "ipa": "ɡʊd ˈiːvnɪŋ",
+        "ua": "Добрий вечір"
+      },
+      {
+        "id": "1.4",
+        "en": "Goodbye",
+        "ipa": "ˌɡʊdˈbaɪ",
+        "ua": "До побачення"
+      },
+      {
+        "id": "1.5",
+        "en": "Name",
+        "ipa": "neɪm",
+        "ua": "Ім’я"
+      },
+      {
+        "id": "1.6",
+        "en": "Friend",
+        "ipa": "frend",
+        "ua": "Друг або подруга"
+      },
+      {
+        "id": "1.7",
+        "en": "Thank you",
+        "ipa": "ˈθæŋk juː",
+        "ua": "Дякую"
+      },
+      {
+        "id": "1.8",
+        "en": "Nice to meet you",
+        "ipa": "naɪs tə ˈmiːt juː",
+        "ua": "Приємно познайомитися"
+      }
+    ],
+    "examples": [
+      {
+        "en": "Hello, I am Alex.",
+        "ipa": "həˈləʊ aɪ əm ˈælɪks",
+        "ua": "Привіт, я Алекс.",
+        "options": [
+          "am",
+          "is",
+          "are"
+        ],
+        "prompt": "Hello, I ___ Alex."
+      },
+      {
+        "en": "You are my friend.",
+        "ipa": "juː ɑː maɪ frend",
+        "ua": "Ти мій друг.",
+        "options": [
+          "are",
+          "am",
+          "is"
+        ],
+        "prompt": "You ___ my friend."
+      }
+    ],
+    "dialogue": [
+      {
+        "question": {
+          "en": "What is your name?",
+          "ipa": "wɒt ɪz jɔː neɪm",
+          "ua": "Як тебе звати?"
+        },
+        "answer": {
+          "en": "My name is Alex.",
+          "ipa": "maɪ neɪm ɪz ˈælɪks",
+          "ua": "Мене звати Алекс."
+        }
+      },
+      {
+        "question": {
+          "en": "How are you?",
+          "ipa": "haʊ ɑː juː",
+          "ua": "Як справи?"
+        },
+        "answer": {
+          "en": "I am fine, thank you.",
+          "ipa": "aɪ əm faɪn θæŋk juː",
+          "ua": "У мене все добре, дякую."
+        }
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Звідки ти?",
+    "description": "Назви країну, місто та мови, якими розмовляєш.",
+    "grammar": "Запитання з be",
+    "rule": "У запитанні про походження постав are перед you. Почни з Where, якщо хочеш дізнатися місце. Перед назвою країни походження вживай from.",
+    "words": [
+      {
+        "id": "2.1",
+        "en": "Ukraine",
+        "ipa": "juːˈkreɪn",
+        "ua": "Україна"
+      },
+      {
+        "id": "2.2",
+        "en": "Country",
+        "ipa": "ˈkʌntri",
+        "ua": "Країна"
+      },
+      {
+        "id": "2.3",
+        "en": "City",
+        "ipa": "ˈsɪti",
+        "ua": "Місто"
+      },
+      {
+        "id": "2.4",
+        "en": "Town",
+        "ipa": "taʊn",
+        "ua": "Містечко"
+      },
+      {
+        "id": "2.5",
+        "en": "From",
+        "ipa": "frɒm",
+        "ua": "З, із"
+      },
+      {
+        "id": "2.6",
+        "en": "English",
+        "ipa": "ˈɪŋɡlɪʃ",
+        "ua": "Англійська мова"
+      },
+      {
+        "id": "2.7",
+        "en": "Ukrainian",
+        "ipa": "juːˈkreɪniən",
+        "ua": "Українська мова"
+      },
+      {
+        "id": "2.8",
+        "en": "Speak",
+        "ipa": "spiːk",
+        "ua": "Розмовляти"
+      }
+    ],
+    "examples": [
+      {
+        "en": "I am from Ukraine.",
+        "ipa": "aɪ əm frəm juːˈkreɪn",
+        "ua": "Я з України.",
+        "options": [
+          "am",
+          "are",
+          "is"
+        ],
+        "prompt": "I ___ from Ukraine."
+      },
+      {
+        "en": "Where are you from?",
+        "ipa": "weər ɑː juː frɒm",
+        "ua": "Звідки ти?",
+        "options": [
+          "are",
+          "am",
+          "is"
+        ],
+        "prompt": "Where ___ you from?"
+      }
+    ],
+    "dialogue": [
+      {
+        "question": {
+          "en": "Are you from Ukraine?",
+          "ipa": "ɑː juː frəm juːˈkreɪn",
+          "ua": "Ти з України?"
+        },
+        "answer": {
+          "en": "Yes, I am.",
+          "ipa": "jes aɪ æm",
+          "ua": "Так."
+        }
+      },
+      {
+        "question": {
+          "en": "Do you speak English?",
+          "ipa": "də juː spiːk ˈɪŋɡlɪʃ",
+          "ua": "Ти говориш англійською?"
+        },
+        "answer": {
+          "en": "I speak a little English.",
+          "ipa": "aɪ spiːk ə ˈlɪtəl ˈɪŋɡlɪʃ",
+          "ua": "Я трохи говорю англійською."
+        }
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Числа до десяти",
+    "description": "Порахуй предмети й запитай про їхню кількість.",
+    "grammar": "Множина",
+    "rule": "Після one іменник стоїть в однині. Після two, three та більших цілих чисел потрібна множина. До багатьох іменників достатньо додати s.",
+    "words": [
+      {
+        "id": "3.1",
+        "en": "One",
+        "ipa": "wʌn",
+        "ua": "Один"
+      },
+      {
+        "id": "3.2",
+        "en": "Two",
+        "ipa": "tuː",
+        "ua": "Два"
+      },
+      {
+        "id": "3.3",
+        "en": "Three",
+        "ipa": "θriː",
+        "ua": "Три"
+      },
+      {
+        "id": "3.4",
+        "en": "Four",
+        "ipa": "fɔː",
+        "ua": "Чотири"
+      },
+      {
+        "id": "3.5",
+        "en": "Five",
+        "ipa": "faɪv",
+        "ua": "П’ять"
+      },
+      {
+        "id": "3.6",
+        "en": "Six",
+        "ipa": "sɪks",
+        "ua": "Шість"
+      },
+      {
+        "id": "3.7",
+        "en": "Seven",
+        "ipa": "ˈsevən",
+        "ua": "Сім"
+      },
+      {
+        "id": "3.8",
+        "en": "Eight",
+        "ipa": "eɪt",
+        "ua": "Вісім"
+      },
+      {
+        "id": "3.9",
+        "en": "Nine",
+        "ipa": "naɪn",
+        "ua": "Дев’ять"
+      },
+      {
+        "id": "3.10",
+        "en": "Ten",
+        "ipa": "ten",
+        "ua": "Десять"
+      }
+    ],
+    "examples": [
+      {
+        "en": "I have two books.",
+        "ipa": "aɪ hæv tuː bʊks",
+        "ua": "У мене дві книжки.",
+        "options": [
+          "books",
+          "book",
+          "a book"
+        ],
+        "prompt": "I have two ___."
+      },
+      {
+        "en": "I have one pen.",
+        "ipa": "aɪ hæv wʌn pen",
+        "ua": "У мене одна ручка.",
+        "options": [
+          "pen",
+          "pens",
+          "a pen"
+        ],
+        "prompt": "I have one ___."
+      }
+    ],
+    "dialogue": [
+      {
+        "question": {
+          "en": "How many books do you have?",
+          "ipa": "haʊ ˈmeni bʊks də juː hæv",
+          "ua": "Скільки в тебе книжок?"
+        },
+        "answer": {
+          "en": "I have nine books.",
+          "ipa": "aɪ hæv naɪn bʊks",
+          "ua": "У мене дев’ять книжок."
+        }
+      },
+      {
+        "question": {
+          "en": "How many pens do you have?",
+          "ipa": "haʊ ˈmeni penz də juː hæv",
+          "ua": "Скільки в тебе ручок?"
+        },
+        "answer": {
+          "en": "I have ten pens.",
+          "ipa": "aɪ hæv ten penz",
+          "ua": "У мене десять ручок."
+        }
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Моя сім’я",
+    "description": "Розкажи про рідних і представ їх другові.",
+    "grammar": "Чий це родич?",
+    "rule": "My означає «мій», your — «твій», his — «його», her — «її». Вибери слово за тим, про чию родину йдеться.",
+    "words": [
+      {
+        "id": "4.1",
+        "en": "Sister",
+        "ipa": "ˈsɪstə",
+        "ua": "Сестра"
+      },
+      {
+        "id": "4.2",
+        "en": "Brother",
+        "ipa": "ˈbrʌðə",
+        "ua": "Брат"
+      },
+      {
+        "id": "4.3",
+        "en": "Mother",
+        "ipa": "ˈmʌðə",
+        "ua": "Мати"
+      },
+      {
+        "id": "4.4",
+        "en": "Father",
+        "ipa": "ˈfɑːðə",
+        "ua": "Батько"
+      },
+      {
+        "id": "4.5",
+        "en": "Family",
+        "ipa": "ˈfæməli",
+        "ua": "Сім’я"
+      },
+      {
+        "id": "4.6",
+        "en": "Parents",
+        "ipa": "ˈpeərənts",
+        "ua": "Батьки"
+      },
+      {
+        "id": "4.7",
+        "en": "Son",
+        "ipa": "sʌn",
+        "ua": "Син"
+      },
+      {
+        "id": "4.8",
+        "en": "Daughter",
+        "ipa": "ˈdɔːtə",
+        "ua": "Донька"
+      }
+    ],
+    "examples": [
+      {
+        "en": "This is my sister.",
+        "ipa": "ðɪs ɪz maɪ ˈsɪstə",
+        "ua": "Це моя сестра.",
+        "options": [
+          "my",
+          "I",
+          "me"
+        ],
+        "prompt": "This is ___ sister."
+      },
+      {
+        "en": "He is her brother.",
+        "ipa": "hiː ɪz hɜː ˈbrʌðə",
+        "ua": "Він її брат.",
+        "options": [
+          "her",
+          "she",
+          "hers"
+        ],
+        "prompt": "He is ___ brother."
+      }
+    ],
+    "dialogue": [
+      {
+        "question": {
+          "en": "Who is she?",
+          "ipa": "huː ɪz ʃiː",
+          "ua": "Хто вона?"
+        },
+        "answer": {
+          "en": "She is my mother.",
+          "ipa": "ʃiː ɪz maɪ ˈmʌðə",
+          "ua": "Вона моя мама."
+        }
+      },
+      {
+        "question": {
+          "en": "Is this your family?",
+          "ipa": "ɪz ðɪs jɔː ˈfæməli",
+          "ua": "Це твоя сім’я?"
+        },
+        "answer": {
+          "en": "Yes, these are my parents.",
+          "ipa": "jes ðiːz ɑː maɪ ˈpeərənts",
+          "ua": "Так, це мої батьки."
+        }
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Речі поруч",
+    "description": "Назви речі на столі й попроси потрібну.",
+    "grammar": "Артиклі a та an",
+    "rule": "Перед одним предметом, який згадуєш уперше, постав a перед приголосним звуком або an перед голосним. Орієнтуйся на звук на початку наступного слова.",
+    "words": [
+      {
+        "id": "5.1",
+        "en": "Book",
+        "ipa": "bʊk",
+        "ua": "Книжка"
+      },
+      {
+        "id": "5.2",
+        "en": "Pen",
+        "ipa": "pen",
+        "ua": "Ручка"
+      },
+      {
+        "id": "5.3",
+        "en": "Pencil",
+        "ipa": "ˈpensəl",
+        "ua": "Олівець"
+      },
+      {
+        "id": "5.4",
+        "en": "Bag",
+        "ipa": "bæɡ",
+        "ua": "Сумка"
+      },
+      {
+        "id": "5.5",
+        "en": "Key",
+        "ipa": "kiː",
+        "ua": "Ключ"
+      },
+      {
+        "id": "5.6",
+        "en": "Phone",
+        "ipa": "fəʊn",
+        "ua": "Телефон"
+      },
+      {
+        "id": "5.7",
+        "en": "Apple",
+        "ipa": "ˈæpəl",
+        "ua": "Яблуко"
+      },
+      {
+        "id": "5.8",
+        "en": "Umbrella",
+        "ipa": "ʌmˈbrelə",
+        "ua": "Парасоля"
+      }
+    ],
+    "examples": [
+      {
+        "en": "This is a book.",
+        "ipa": "ðɪs ɪz ə bʊk",
+        "ua": "Це книжка.",
+        "options": [
+          "a",
+          "an",
+          "two"
+        ],
+        "prompt": "This is ___ book."
+      },
+      {
+        "en": "I have an umbrella.",
+        "ipa": "aɪ hæv ən ʌmˈbrelə",
+        "ua": "У мене є парасоля.",
+        "options": [
+          "an",
+          "a",
+          "two"
+        ],
+        "prompt": "I have ___ umbrella."
+      }
+    ],
+    "dialogue": [
+      {
+        "question": {
+          "en": "What is this?",
+          "ipa": "wɒt ɪz ðɪs",
+          "ua": "Що це?"
+        },
+        "answer": {
+          "en": "It is a key.",
+          "ipa": "ɪt ɪz ə kiː",
+          "ua": "Це ключ."
+        }
+      },
+      {
+        "question": {
+          "en": "Can I have a pen, please?",
+          "ipa": "kən aɪ hæv ə pen pliːz",
+          "ua": "Можна мені ручку, будь ласка?"
+        },
+        "answer": {
+          "en": "Here you are.",
+          "ipa": "hɪə juː ɑː",
+          "ua": "Ось, тримай."
+        }
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Кольори та розміри",
+    "description": "Опиши предмет і вкажи на потрібні речі.",
+    "grammar": "This і these",
+    "rule": "Для одного предмета поруч використовуй this is. Для кількох предметів поруч кажи these are. Колір і розмір в англійській став перед іменником.",
+    "words": [
+      {
+        "id": "6.1",
+        "en": "Blue",
+        "ipa": "bluː",
+        "ua": "Синій"
+      },
+      {
+        "id": "6.2",
+        "en": "Red",
+        "ipa": "red",
+        "ua": "Червоний"
+      },
+      {
+        "id": "6.3",
+        "en": "Green",
+        "ipa": "ɡriːn",
+        "ua": "Зелений"
+      },
+      {
+        "id": "6.4",
+        "en": "Yellow",
+        "ipa": "ˈjeləʊ",
+        "ua": "Жовтий"
+      },
+      {
+        "id": "6.5",
+        "en": "Black",
+        "ipa": "blæk",
+        "ua": "Чорний"
+      },
+      {
+        "id": "6.6",
+        "en": "White",
+        "ipa": "waɪt",
+        "ua": "Білий"
+      },
+      {
+        "id": "6.7",
+        "en": "Big",
+        "ipa": "bɪɡ",
+        "ua": "Великий"
+      },
+      {
+        "id": "6.8",
+        "en": "Small",
+        "ipa": "smɔːl",
+        "ua": "Маленький"
+      }
+    ],
+    "examples": [
+      {
+        "en": "This is a blue bag.",
+        "ipa": "ðɪs ɪz ə bluː bæɡ",
+        "ua": "Це синя сумка.",
+        "options": [
+          "This",
+          "These",
+          "Those"
+        ],
+        "prompt": "___ is a blue bag."
+      },
+      {
+        "en": "These are red pens.",
+        "ipa": "ðiːz ɑː red penz",
+        "ua": "Це червоні ручки.",
+        "options": [
+          "These",
+          "This",
+          "It"
+        ],
+        "prompt": "___ are red pens."
+      }
+    ],
+    "dialogue": [
+      {
+        "question": {
+          "en": "What colour is your phone?",
+          "ipa": "wɒt ˈkʌlər ɪz jɔː fəʊn",
+          "ua": "Якого кольору твій телефон?"
+        },
+        "answer": {
+          "en": "It is black.",
+          "ipa": "ɪt ɪz blæk",
+          "ua": "Він чорний."
+        }
+      },
+      {
+        "question": {
+          "en": "Is your bag big?",
+          "ipa": "ɪz jɔː bæɡ bɪɡ",
+          "ua": "Твоя сумка велика?"
+        },
+        "answer": {
+          "en": "No, it is small.",
+          "ipa": "nəʊ ɪt ɪz smɔːl",
+          "ua": "Ні, вона маленька."
+        }
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Як справи?",
+    "description": "Опиши, як ти почуваєшся, і запитай про це інших.",
+    "grammar": "Заперечення з be",
+    "rule": "Щоб заперечити стан, постав not одразу після am, is або are. Для запитання перестав форму be перед дійовою особою.",
+    "words": [
+      {
+        "id": "7.1",
+        "en": "Happy",
+        "ipa": "ˈhæpi",
+        "ua": "Щасливий"
+      },
+      {
+        "id": "7.2",
+        "en": "Tired",
+        "ipa": "ˈtaɪəd",
+        "ua": "Втомлений"
+      },
+      {
+        "id": "7.3",
+        "en": "Fine",
+        "ipa": "faɪn",
+        "ua": "У порядку"
+      },
+      {
+        "id": "7.4",
+        "en": "Sad",
+        "ipa": "sæd",
+        "ua": "Сумний"
+      },
+      {
+        "id": "7.5",
+        "en": "Busy",
+        "ipa": "ˈbɪzi",
+        "ua": "Зайнятий"
+      },
+      {
+        "id": "7.6",
+        "en": "Ready",
+        "ipa": "ˈredi",
+        "ua": "Готовий"
+      },
+      {
+        "id": "7.7",
+        "en": "Hungry",
+        "ipa": "ˈhʌŋɡri",
+        "ua": "Голодний"
+      },
+      {
+        "id": "7.8",
+        "en": "Thirsty",
+        "ipa": "ˈθɜːsti",
+        "ua": "Спраглий"
+      }
+    ],
+    "examples": [
+      {
+        "en": "She is happy.",
+        "ipa": "ʃiː ɪz ˈhæpi",
+        "ua": "Вона щаслива.",
+        "options": [
+          "is",
+          "are",
+          "am"
+        ],
+        "prompt": "She ___ happy."
+      },
+      {
+        "en": "We are not busy.",
+        "ipa": "wiː ɑː nɒt ˈbɪzi",
+        "ua": "Ми не зайняті.",
+        "options": [
+          "are",
+          "am",
+          "is"
+        ],
+        "prompt": "We ___ not busy."
+      }
+    ],
+    "dialogue": [
+      {
+        "question": {
+          "en": "Are you tired?",
+          "ipa": "ɑː juː ˈtaɪəd",
+          "ua": "Ти втомився?"
+        },
+        "answer": {
+          "en": "No, I am not tired.",
+          "ipa": "nəʊ aɪ əm nɒt ˈtaɪəd",
+          "ua": "Ні, я не втомився."
+        }
+      },
+      {
+        "question": {
+          "en": "Are you ready?",
+          "ipa": "ɑː juː ˈredi",
+          "ua": "Ти готовий?"
+        },
+        "answer": {
+          "en": "Yes, I am ready.",
+          "ipa": "jes aɪ əm ˈredi",
+          "ua": "Так, я готовий."
+        }
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Удома",
+    "description": "Опиши кімнату й те, що в ній є.",
+    "grammar": "There is та there are",
+    "rule": "Для опису місця почни з there is, якщо називаєш один предмет. Для кількох предметів використовуй there are.",
+    "words": [
+      {
+        "id": "8.1",
+        "en": "Table",
+        "ipa": "ˈteɪbəl",
+        "ua": "Стіл"
+      },
+      {
+        "id": "8.2",
+        "en": "Chair",
+        "ipa": "tʃeə",
+        "ua": "Стілець"
+      },
+      {
+        "id": "8.3",
+        "en": "Bed",
+        "ipa": "bed",
+        "ua": "Ліжко"
+      },
+      {
+        "id": "8.4",
+        "en": "Window",
+        "ipa": "ˈwɪndəʊ",
+        "ua": "Вікно"
+      },
+      {
+        "id": "8.5",
+        "en": "Door",
+        "ipa": "dɔː",
+        "ua": "Двері"
+      },
+      {
+        "id": "8.6",
+        "en": "Room",
+        "ipa": "ruːm",
+        "ua": "Кімната"
+      },
+      {
+        "id": "8.7",
+        "en": "Kitchen",
+        "ipa": "ˈkɪtʃən",
+        "ua": "Кухня"
+      },
+      {
+        "id": "8.8",
+        "en": "Flat",
+        "ipa": "flæt",
+        "ua": "Квартира"
+      }
+    ],
+    "examples": [
+      {
+        "en": "There is a table.",
+        "ipa": "ðeər ɪz ə ˈteɪbəl",
+        "ua": "Там є стіл.",
+        "options": [
+          "is",
+          "are",
+          "am"
+        ],
+        "prompt": "There ___ a table."
+      },
+      {
+        "en": "There are two chairs.",
+        "ipa": "ðeər ɑː tuː tʃeəz",
+        "ua": "Там є два стільці.",
+        "options": [
+          "are",
+          "is",
+          "am"
+        ],
+        "prompt": "There ___ two chairs."
+      }
+    ],
+    "dialogue": [
+      {
+        "question": {
+          "en": "Is there a window?",
+          "ipa": "ɪz ðeər ə ˈwɪndəʊ",
+          "ua": "Там є вікно?"
+        },
+        "answer": {
+          "en": "Yes, there is.",
+          "ipa": "jes ðeər ɪz",
+          "ua": "Так, є."
+        }
+      },
+      {
+        "question": {
+          "en": "What is in your room?",
+          "ipa": "wɒt ɪz ɪn jɔː ruːm",
+          "ua": "Що у твоїй кімнаті?"
+        },
+        "answer": {
+          "en": "There is a bed.",
+          "ipa": "ðeər ɪz ə bed",
+          "ua": "Там є ліжко."
+        }
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Де мої ключі?",
+    "description": "Скажи, де лежать речі, і знайди їх за описом.",
+    "grammar": "Прийменники місця",
+    "rule": "In вказує на розташування всередині, on — на поверхні, under — під чимось. Вибери прийменник за українським перекладом.",
+    "words": [
+      {
+        "id": "9.1",
+        "en": "Under",
+        "ipa": "ˈʌndə",
+        "ua": "Під"
+      },
+      {
+        "id": "9.2",
+        "en": "On",
+        "ipa": "ɒn",
+        "ua": "На поверхні"
+      },
+      {
+        "id": "9.3",
+        "en": "In",
+        "ipa": "ɪn",
+        "ua": "Усередині"
+      },
+      {
+        "id": "9.4",
+        "en": "Next to",
+        "ipa": "nekst tə",
+        "ua": "Поруч із"
+      },
+      {
+        "id": "9.5",
+        "en": "Behind",
+        "ipa": "bɪˈhaɪnd",
+        "ua": "Позаду"
+      },
+      {
+        "id": "9.6",
+        "en": "Between",
+        "ipa": "bɪˈtwiːn",
+        "ua": "Між"
+      },
+      {
+        "id": "9.7",
+        "en": "Box",
+        "ipa": "bɒks",
+        "ua": "Коробка"
+      },
+      {
+        "id": "9.8",
+        "en": "Shelf",
+        "ipa": "ʃelf",
+        "ua": "Полиця"
+      }
+    ],
+    "examples": [
+      {
+        "en": "My bag is under the table.",
+        "ipa": "maɪ bæɡ ɪz ˈʌndə ðə ˈteɪbəl",
+        "ua": "Моя сумка під столом.",
+        "options": [
+          "under",
+          "on",
+          "in"
+        ],
+        "prompt": "My bag is ___ the table."
+      },
+      {
+        "en": "The pen is in the box.",
+        "ipa": "ðə pen ɪz ɪn ðə bɒks",
+        "ua": "Ручка в коробці.",
+        "options": [
+          "in",
+          "under",
+          "behind"
+        ],
+        "prompt": "The pen is ___ the box."
+      }
+    ],
+    "dialogue": [
+      {
+        "question": {
+          "en": "Where are my keys?",
+          "ipa": "weər ɑː maɪ kiːz",
+          "ua": "Де мої ключі?"
+        },
+        "answer": {
+          "en": "They are on the shelf.",
+          "ipa": "ðeɪ ɑː ɒn ðə ʃelf",
+          "ua": "Вони на полиці."
+        }
+      },
+      {
+        "question": {
+          "en": "Where is the box?",
+          "ipa": "weər ɪz ðə bɒks",
+          "ua": "Де коробка?"
+        },
+        "answer": {
+          "en": "It is next to the door.",
+          "ipa": "ɪt ɪz nekst tə ðə dɔː",
+          "ua": "Вона поруч із дверима."
+        }
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Ранкові звички",
+    "description": "Розкажи, що робиш щоранку перед роботою.",
+    "grammar": "Теперішній простий час",
+    "rule": "Дії, що повторюються, описуй у Present Simple. Після I, you, we, they використовуй початкову форму дієслова без to.",
+    "words": [
+      {
+        "id": "10.1",
+        "en": "Wake up",
+        "ipa": "weɪk ʌp",
+        "ua": "Прокидатися"
+      },
+      {
+        "id": "10.2",
+        "en": "Get up",
+        "ipa": "ɡet ʌp",
+        "ua": "Вставати"
+      },
+      {
+        "id": "10.3",
+        "en": "Wash",
+        "ipa": "wɒʃ",
+        "ua": "Митися"
+      },
+      {
+        "id": "10.4",
+        "en": "Get dressed",
+        "ipa": "ɡet drest",
+        "ua": "Одягатися"
+      },
+      {
+        "id": "10.5",
+        "en": "Breakfast",
+        "ipa": "ˈbrekfəst",
+        "ua": "Сніданок"
+      },
+      {
+        "id": "10.6",
+        "en": "Start",
+        "ipa": "stɑːt",
+        "ua": "Починати"
+      },
+      {
+        "id": "10.7",
+        "en": "Work",
+        "ipa": "wɜːk",
+        "ua": "Працювати"
+      },
+      {
+        "id": "10.8",
+        "en": "Every day",
+        "ipa": "ˈevri deɪ",
+        "ua": "Щодня"
+      }
+    ],
+    "examples": [
+      {
+        "en": "I wake up at seven.",
+        "ipa": "aɪ weɪk ʌp ət ˈsevən",
+        "ua": "Я прокидаюся о сьомій.",
+        "options": [
+          "wake",
+          "wakes",
+          "waking"
+        ],
+        "prompt": "I ___ up at seven."
+      },
+      {
+        "en": "We start work at nine.",
+        "ipa": "wiː stɑːt wɜːk ət naɪn",
+        "ua": "Ми починаємо роботу о дев’ятій.",
+        "options": [
+          "start",
+          "starts",
+          "starting"
+        ],
+        "prompt": "We ___ work at nine."
+      }
+    ],
+    "dialogue": [
+      {
+        "question": {
+          "en": "When do you get up?",
+          "ipa": "wen də juː ɡet ʌp",
+          "ua": "Коли ти встаєш?"
+        },
+        "answer": {
+          "en": "I get up at eight.",
+          "ipa": "aɪ ɡet ʌp ət eɪt",
+          "ua": "Я встаю о восьмій."
+        }
+      },
+      {
+        "question": {
+          "en": "What do you do next?",
+          "ipa": "wɒt də juː duː nekst",
+          "ua": "Що ти потім робиш?"
+        },
+        "answer": {
+          "en": "I have breakfast.",
+          "ipa": "aɪ hæv ˈbrekfəst",
+          "ua": "Я снідаю."
+        }
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Котра година?",
+    "description": "Назви час і домовся про зустріч.",
+    "grammar": "Час із at",
+    "rule": "Для точної години використовуй at. З частинами дня зазвичай вживай in the, наприклад in the morning. Запам’ятай виняток at night.",
+    "words": [
+      {
+        "id": "11.1",
+        "en": "Noon",
+        "ipa": "nuːn",
+        "ua": "Полудень"
+      },
+      {
+        "id": "11.2",
+        "en": "Midnight",
+        "ipa": "ˈmɪdnaɪt",
+        "ua": "Північ"
+      },
+      {
+        "id": "11.3",
+        "en": "Morning",
+        "ipa": "ˈmɔːnɪŋ",
+        "ua": "Ранок"
+      },
+      {
+        "id": "11.4",
+        "en": "Evening",
+        "ipa": "ˈiːvnɪŋ",
+        "ua": "Вечір"
+      },
+      {
+        "id": "11.5",
+        "en": "Hour",
+        "ipa": "aʊə",
+        "ua": "Година"
+      },
+      {
+        "id": "11.6",
+        "en": "Minute",
+        "ipa": "ˈmɪnɪt",
+        "ua": "Хвилина"
+      },
+      {
+        "id": "11.7",
+        "en": "Early",
+        "ipa": "ˈɜːli",
+        "ua": "Рано"
+      },
+      {
+        "id": "11.8",
+        "en": "Late",
+        "ipa": "leɪt",
+        "ua": "Пізно"
+      }
+    ],
+    "examples": [
+      {
+        "en": "We meet at noon.",
+        "ipa": "wiː miːt ət nuːn",
+        "ua": "Ми зустрічаємось опівдні.",
+        "options": [
+          "at",
+          "in",
+          "on"
+        ],
+        "prompt": "We meet ___ noon."
+      },
+      {
+        "en": "I work in the morning.",
+        "ipa": "aɪ wɜːk ɪn ðə ˈmɔːnɪŋ",
+        "ua": "Я працюю вранці.",
+        "options": [
+          "in",
+          "on",
+          "at"
+        ],
+        "prompt": "I work ___ the morning."
+      }
+    ],
+    "dialogue": [
+      {
+        "question": {
+          "en": "What time is it?",
+          "ipa": "wɒt taɪm ɪz ɪt",
+          "ua": "Котра година?"
+        },
+        "answer": {
+          "en": "It is six o’clock.",
+          "ipa": "ɪt ɪz sɪks əˈklɒk",
+          "ua": "Зараз шоста."
+        }
+      },
+      {
+        "question": {
+          "en": "When do we meet?",
+          "ipa": "wen də wiː miːt",
+          "ua": "Коли зустрінемося?"
+        },
+        "answer": {
+          "en": "At half past six.",
+          "ipa": "ət hɑːf pɑːst sɪks",
+          "ua": "О пів на сьому."
+        }
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Мій тиждень",
+    "description": "Назви дні тижня й розкажи про розклад.",
+    "grammar": "Дні з on",
+    "rule": "Перед назвою дня тижня вживай on. Пиши назви днів із великої літери. Якщо кажеш every Monday, прийменник пропусти.",
+    "words": [
+      {
+        "id": "12.1",
+        "en": "Monday",
+        "ipa": "ˈmʌndeɪ",
+        "ua": "Понеділок"
+      },
+      {
+        "id": "12.2",
+        "en": "Tuesday",
+        "ipa": "ˈtjuːzdeɪ",
+        "ua": "Вівторок"
+      },
+      {
+        "id": "12.3",
+        "en": "Wednesday",
+        "ipa": "ˈwenzdeɪ",
+        "ua": "Середа"
+      },
+      {
+        "id": "12.4",
+        "en": "Thursday",
+        "ipa": "ˈθɜːzdeɪ",
+        "ua": "Четвер"
+      },
+      {
+        "id": "12.5",
+        "en": "Friday",
+        "ipa": "ˈfraɪdeɪ",
+        "ua": "П’ятниця"
+      },
+      {
+        "id": "12.6",
+        "en": "Saturday",
+        "ipa": "ˈsætədeɪ",
+        "ua": "Субота"
+      },
+      {
+        "id": "12.7",
+        "en": "Sunday",
+        "ipa": "ˈsʌndeɪ",
+        "ua": "Неділя"
+      },
+      {
+        "id": "12.8",
+        "en": "Weekend",
+        "ipa": "ˌwiːkˈend",
+        "ua": "Вихідні"
+      }
+    ],
+    "examples": [
+      {
+        "en": "I study on Monday.",
+        "ipa": "aɪ ˈstʌdi ɒn ˈmʌndeɪ",
+        "ua": "Я навчаюся в понеділок.",
+        "options": [
+          "on",
+          "at",
+          "in"
+        ],
+        "prompt": "I study ___ Monday."
+      },
+      {
+        "en": "We rest on Sunday.",
+        "ipa": "wiː rest ɒn ˈsʌndeɪ",
+        "ua": "Ми відпочиваємо в неділю.",
+        "options": [
+          "on",
+          "at",
+          "in"
+        ],
+        "prompt": "We rest ___ Sunday."
+      }
+    ],
+    "dialogue": [
+      {
+        "question": {
+          "en": "What day is it today?",
+          "ipa": "wɒt deɪ ɪz ɪt təˈdeɪ",
+          "ua": "Який сьогодні день?"
+        },
+        "answer": {
+          "en": "It is Friday.",
+          "ipa": "ɪt ɪz ˈfraɪdeɪ",
+          "ua": "Сьогодні п’ятниця."
+        }
+      },
+      {
+        "question": {
+          "en": "Do you work on Saturday?",
+          "ipa": "də juː wɜːk ɒn ˈsætədeɪ",
+          "ua": "Ти працюєш у суботу?"
+        },
+        "answer": {
+          "en": "No, I rest on Saturday.",
+          "ipa": "nəʊ aɪ rest ɒn ˈsætədeɪ",
+          "ua": "Ні, у суботу я відпочиваю."
+        }
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "title": "Їжа та напої",
+    "description": "Розкажи про смаки й запитай, що любить співрозмовник.",
+    "grammar": "Запитання з do",
+    "rule": "Щоб запитати про вподобання, почни з Do you like. Для короткої відповіді використовуй Yes, I do або No, I don’t.",
+    "words": [
+      {
+        "id": "13.1",
+        "en": "Coffee",
+        "ipa": "ˈkɒfi",
+        "ua": "Кава"
+      },
+      {
+        "id": "13.2",
+        "en": "Tea",
+        "ipa": "tiː",
+        "ua": "Чай"
+      },
+      {
+        "id": "13.3",
+        "en": "Water",
+        "ipa": "ˈwɔːtə",
+        "ua": "Вода"
+      },
+      {
+        "id": "13.4",
+        "en": "Milk",
+        "ipa": "mɪlk",
+        "ua": "Молоко"
+      },
+      {
+        "id": "13.5",
+        "en": "Bread",
+        "ipa": "bred",
+        "ua": "Хліб"
+      },
+      {
+        "id": "13.6",
+        "en": "Cheese",
+        "ipa": "tʃiːz",
+        "ua": "Сир"
+      },
+      {
+        "id": "13.7",
+        "en": "Rice",
+        "ipa": "raɪs",
+        "ua": "Рис"
+      },
+      {
+        "id": "13.8",
+        "en": "Fish",
+        "ipa": "fɪʃ",
+        "ua": "Риба"
+      }
+    ],
+    "examples": [
+      {
+        "en": "Do you like coffee?",
+        "ipa": "də juː laɪk ˈkɒfi",
+        "ua": "Ти любиш каву?",
+        "options": [
+          "Do",
+          "Does",
+          "Is"
+        ],
+        "prompt": "___ you like coffee?"
+      },
+      {
+        "en": "I do not eat fish.",
+        "ipa": "aɪ duː nɒt iːt fɪʃ",
+        "ua": "Я не їм рибу.",
+        "options": [
+          "do",
+          "does",
+          "am"
+        ],
+        "prompt": "I ___ not eat fish."
+      }
+    ],
+    "dialogue": [
+      {
+        "question": {
+          "en": "Do you like tea?",
+          "ipa": "də juː laɪk tiː",
+          "ua": "Ти любиш чай?"
+        },
+        "answer": {
+          "en": "Yes, I do.",
+          "ipa": "jes aɪ duː",
+          "ua": "Так, люблю."
+        }
+      },
+      {
+        "question": {
+          "en": "What do you drink?",
+          "ipa": "wɒt də juː drɪŋk",
+          "ua": "Що ти п’єш?"
+        },
+        "answer": {
+          "en": "I drink water.",
+          "ipa": "aɪ drɪŋk ˈwɔːtə",
+          "ua": "Я п’ю воду."
+        }
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "title": "У кав’ярні",
+    "description": "Зроби просте замовлення й попроси рахунок.",
+    "grammar": "Ввічливе прохання",
+    "rule": "Фраза I would like означає «я хотів би». Скорочено кажуть I’d like. Для ввічливого прохання додай please.",
+    "words": [
+      {
+        "id": "14.1",
+        "en": "Menu",
+        "ipa": "ˈmenjuː",
+        "ua": "Меню"
+      },
+      {
+        "id": "14.2",
+        "en": "Cup",
+        "ipa": "kʌp",
+        "ua": "Чашка"
+      },
+      {
+        "id": "14.3",
+        "en": "Glass",
+        "ipa": "ɡlɑːs",
+        "ua": "Склянка"
+      },
+      {
+        "id": "14.4",
+        "en": "Sandwich",
+        "ipa": "ˈsænwɪdʒ",
+        "ua": "Бутерброд"
+      },
+      {
+        "id": "14.5",
+        "en": "Soup",
+        "ipa": "suːp",
+        "ua": "Суп"
+      },
+      {
+        "id": "14.6",
+        "en": "Cake",
+        "ipa": "keɪk",
+        "ua": "Торт"
+      },
+      {
+        "id": "14.7",
+        "en": "Bill",
+        "ipa": "bɪl",
+        "ua": "Рахунок у кафе"
+      },
+      {
+        "id": "14.8",
+        "en": "Please",
+        "ipa": "pliːz",
+        "ua": "Будь ласка"
+      }
+    ],
+    "examples": [
+      {
+        "en": "I would like a menu.",
+        "ipa": "aɪ wʊd laɪk ə ˈmenjuː",
+        "ua": "Я хотів би меню.",
+        "options": [
+          "like",
+          "likes",
+          "liking"
+        ],
+        "prompt": "I would ___ a menu."
+      },
+      {
+        "en": "I’d like some soup.",
+        "ipa": "aɪd laɪk səm suːp",
+        "ua": "Я хотів би супу.",
+        "options": [
+          "like",
+          "likes",
+          "to like"
+        ],
+        "prompt": "I’d ___ some soup."
+      }
+    ],
+    "dialogue": [
+      {
+        "question": {
+          "en": "What would you like?",
+          "ipa": "wɒt wʊd juː laɪk",
+          "ua": "Що б ви хотіли?"
+        },
+        "answer": {
+          "en": "A cup of tea, please.",
+          "ipa": "ə kʌp əv tiː pliːz",
+          "ua": "Чашку чаю, будь ласка."
+        }
+      },
+      {
+        "question": {
+          "en": "Anything else?",
+          "ipa": "ˈeniθɪŋ els",
+          "ua": "Щось іще?"
+        },
+        "answer": {
+          "en": "Just the bill, please.",
+          "ipa": "dʒʌst ðə bɪl pliːz",
+          "ua": "Лише рахунок, будь ласка."
+        }
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "title": "У магазині",
+    "description": "Дізнайся ціну й обери спосіб оплати.",
+    "grammar": "Скільки коштує?",
+    "rule": "Запитання про ціну починай з How much. Для одного товару додай is, для кількох товарів — are.",
+    "words": [
+      {
+        "id": "15.1",
+        "en": "Shirt",
+        "ipa": "ʃɜːt",
+        "ua": "Сорочка"
+      },
+      {
+        "id": "15.2",
+        "en": "Shoes",
+        "ipa": "ʃuːz",
+        "ua": "Взуття"
+      },
+      {
+        "id": "15.3",
+        "en": "Price",
+        "ipa": "praɪs",
+        "ua": "Ціна"
+      },
+      {
+        "id": "15.4",
+        "en": "Cheap",
+        "ipa": "tʃiːp",
+        "ua": "Дешевий"
+      },
+      {
+        "id": "15.5",
+        "en": "Expensive",
+        "ipa": "ɪkˈspensɪv",
+        "ua": "Дорогий"
+      },
+      {
+        "id": "15.6",
+        "en": "Cash",
+        "ipa": "kæʃ",
+        "ua": "Готівка"
+      },
+      {
+        "id": "15.7",
+        "en": "Card",
+        "ipa": "kɑːd",
+        "ua": "Картка"
+      },
+      {
+        "id": "15.8",
+        "en": "Pay",
+        "ipa": "peɪ",
+        "ua": "Платити"
+      }
+    ],
+    "examples": [
+      {
+        "en": "How much is this shirt?",
+        "ipa": "haʊ mʌtʃ ɪz ðɪs ʃɜːt",
+        "ua": "Скільки коштує ця сорочка?",
+        "options": [
+          "is",
+          "are",
+          "am"
+        ],
+        "prompt": "How much ___ this shirt?"
+      },
+      {
+        "en": "How much are these shoes?",
+        "ipa": "haʊ mʌtʃ ɑː ðiːz ʃuːz",
+        "ua": "Скільки коштує це взуття?",
+        "options": [
+          "are",
+          "is",
+          "am"
+        ],
+        "prompt": "How much ___ these shoes?"
+      }
+    ],
+    "dialogue": [
+      {
+        "question": {
+          "en": "How much is it?",
+          "ipa": "haʊ mʌtʃ ɪz ɪt",
+          "ua": "Скільки це коштує?"
+        },
+        "answer": {
+          "en": "It is ten pounds.",
+          "ipa": "ɪt ɪz ten paʊndz",
+          "ua": "Це коштує десять фунтів."
+        }
+      },
+      {
+        "question": {
+          "en": "Cash or card?",
+          "ipa": "kæʃ ɔː kɑːd",
+          "ua": "Готівкою чи карткою?"
+        },
+        "answer": {
+          "en": "By card, please.",
+          "ipa": "baɪ kɑːd pliːz",
+          "ua": "Карткою, будь ласка."
+        }
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "title": "Моє місто",
+    "description": "Запитай, як знайти потрібне місце.",
+    "grammar": "Де це?",
+    "rule": "Постав Where на початку. Далі йде is для одного об’єкта або are для кількох, а потім назва місця чи місць.",
+    "words": [
+      {
+        "id": "16.1",
+        "en": "Station",
+        "ipa": "ˈsteɪʃən",
+        "ua": "Станція"
+      },
+      {
+        "id": "16.2",
+        "en": "Street",
+        "ipa": "striːt",
+        "ua": "Вулиця"
+      },
+      {
+        "id": "16.3",
+        "en": "Park",
+        "ipa": "pɑːk",
+        "ua": "Парк"
+      },
+      {
+        "id": "16.4",
+        "en": "Shop",
+        "ipa": "ʃɒp",
+        "ua": "Магазин"
+      },
+      {
+        "id": "16.5",
+        "en": "Bank",
+        "ipa": "bæŋk",
+        "ua": "Банк"
+      },
+      {
+        "id": "16.6",
+        "en": "Hotel",
+        "ipa": "həʊˈtel",
+        "ua": "Готель"
+      },
+      {
+        "id": "16.7",
+        "en": "Hospital",
+        "ipa": "ˈhɒspɪtəl",
+        "ua": "Лікарня"
+      },
+      {
+        "id": "16.8",
+        "en": "Near",
+        "ipa": "nɪə",
+        "ua": "Біля"
+      }
+    ],
+    "examples": [
+      {
+        "en": "Where is the station?",
+        "ipa": "weər ɪz ðə ˈsteɪʃən",
+        "ua": "Де станція?",
+        "options": [
+          "is",
+          "are",
+          "am"
+        ],
+        "prompt": "Where ___ the station?"
+      },
+      {
+        "en": "Where are the shops?",
+        "ipa": "weər ɑː ðə ʃɒps",
+        "ua": "Де магазини?",
+        "options": [
+          "are",
+          "is",
+          "am"
+        ],
+        "prompt": "Where ___ the shops?"
+      }
+    ],
+    "dialogue": [
+      {
+        "question": {
+          "en": "Is the bank near here?",
+          "ipa": "ɪz ðə bæŋk nɪə hɪə",
+          "ua": "Банк поблизу?"
+        },
+        "answer": {
+          "en": "Yes, it is near the park.",
+          "ipa": "jes ɪt ɪz nɪə ðə pɑːk",
+          "ua": "Так, він біля парку."
+        }
+      },
+      {
+        "question": {
+          "en": "Where is the hotel?",
+          "ipa": "weər ɪz ðə həʊˈtel",
+          "ua": "Де готель?"
+        },
+        "answer": {
+          "en": "It is behind the bank.",
+          "ipa": "ɪt ɪz bɪˈhaɪnd ðə bæŋk",
+          "ua": "Він за банком."
+        }
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "title": "Як пройти?",
+    "description": "Поясни простий маршрут містом.",
+    "grammar": "Вказівки",
+    "rule": "Почни вказівку з дієслова в початковій формі. Для заборони постав перед ним don’t. Слово please зробить прохання ввічливішим.",
+    "words": [
+      {
+        "id": "17.1",
+        "en": "Left",
+        "ipa": "left",
+        "ua": "Ліворуч"
+      },
+      {
+        "id": "17.2",
+        "en": "Right",
+        "ipa": "raɪt",
+        "ua": "Праворуч"
+      },
+      {
+        "id": "17.3",
+        "en": "Straight ahead",
+        "ipa": "streɪt əˈhed",
+        "ua": "Прямо"
+      },
+      {
+        "id": "17.4",
+        "en": "Turn",
+        "ipa": "tɜːn",
+        "ua": "Повернути"
+      },
+      {
+        "id": "17.5",
+        "en": "Go",
+        "ipa": "ɡəʊ",
+        "ua": "Іти"
+      },
+      {
+        "id": "17.6",
+        "en": "Stop",
+        "ipa": "stɒp",
+        "ua": "Зупинитися"
+      },
+      {
+        "id": "17.7",
+        "en": "Cross",
+        "ipa": "krɒs",
+        "ua": "Перейти"
+      },
+      {
+        "id": "17.8",
+        "en": "Road",
+        "ipa": "rəʊd",
+        "ua": "Дорога"
+      }
+    ],
+    "examples": [
+      {
+        "en": "Turn left here.",
+        "ipa": "tɜːn left hɪə",
+        "ua": "Поверни тут ліворуч.",
+        "options": [
+          "Turn",
+          "Turns",
+          "Turning"
+        ],
+        "prompt": "___ left here."
+      },
+      {
+        "en": "Go straight ahead.",
+        "ipa": "ɡəʊ streɪt əˈhed",
+        "ua": "Іди прямо.",
+        "options": [
+          "Go",
+          "Goes",
+          "Going"
+        ],
+        "prompt": "___ straight ahead."
+      }
+    ],
+    "dialogue": [
+      {
+        "question": {
+          "en": "How do I get to the park?",
+          "ipa": "haʊ də aɪ ɡet tə ðə pɑːk",
+          "ua": "Як мені дістатися парку?"
+        },
+        "answer": {
+          "en": "Cross the road.",
+          "ipa": "krɒs ðə rəʊd",
+          "ua": "Перейди дорогу."
+        }
+      },
+      {
+        "question": {
+          "en": "Do I turn here?",
+          "ipa": "də aɪ tɜːn hɪə",
+          "ua": "Мені тут повертати?"
+        },
+        "answer": {
+          "en": "Yes, turn right.",
+          "ipa": "jes tɜːn raɪt",
+          "ua": "Так, поверни праворуч."
+        }
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "title": "У потязі",
+    "description": "Купи квиток і запитай про час відправлення.",
+    "grammar": "Подорожі з by",
+    "rule": "Коли називаєш спосіб пересування, вживай by та вид транспорту без артикля. Для пішої ходи є окрема фраза on foot.",
+    "words": [
+      {
+        "id": "18.1",
+        "en": "Train",
+        "ipa": "treɪn",
+        "ua": "Потяг"
+      },
+      {
+        "id": "18.2",
+        "en": "Bus",
+        "ipa": "bʌs",
+        "ua": "Автобус"
+      },
+      {
+        "id": "18.3",
+        "en": "Car",
+        "ipa": "kɑː",
+        "ua": "Автомобіль"
+      },
+      {
+        "id": "18.4",
+        "en": "Bike",
+        "ipa": "baɪk",
+        "ua": "Велосипед"
+      },
+      {
+        "id": "18.5",
+        "en": "Ticket",
+        "ipa": "ˈtɪkɪt",
+        "ua": "Квиток"
+      },
+      {
+        "id": "18.6",
+        "en": "Seat",
+        "ipa": "siːt",
+        "ua": "Місце для сидіння"
+      },
+      {
+        "id": "18.7",
+        "en": "Platform",
+        "ipa": "ˈplætfɔːm",
+        "ua": "Платформа"
+      },
+      {
+        "id": "18.8",
+        "en": "On foot",
+        "ipa": "ɒn fʊt",
+        "ua": "Пішки"
+      }
+    ],
+    "examples": [
+      {
+        "en": "I travel by train.",
+        "ipa": "aɪ ˈtrævəl baɪ treɪn",
+        "ua": "Я подорожую потягом.",
+        "options": [
+          "by",
+          "at",
+          "to"
+        ],
+        "prompt": "I travel ___ train."
+      },
+      {
+        "en": "I go on foot.",
+        "ipa": "aɪ ɡəʊ ɒn fʊt",
+        "ua": "Я йду пішки.",
+        "options": [
+          "on",
+          "by",
+          "at"
+        ],
+        "prompt": "I go ___ foot."
+      }
+    ],
+    "dialogue": [
+      {
+        "question": {
+          "en": "Where are you going?",
+          "ipa": "weər ɑː juː ˈɡəʊɪŋ",
+          "ua": "Куди ви їдете?"
+        },
+        "answer": {
+          "en": "I’m going to London.",
+          "ipa": "aɪm ˈɡəʊɪŋ tə ˈlʌndən",
+          "ua": "Я їду до Лондона."
+        }
+      },
+      {
+        "question": {
+          "en": "When does the train leave?",
+          "ipa": "wen dəz ðə treɪn liːv",
+          "ua": "Коли вирушає потяг?"
+        },
+        "answer": {
+          "en": "At five o’clock.",
+          "ipa": "ət faɪv əˈklɒk",
+          "ua": "О п’ятій."
+        }
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "title": "Погода",
+    "description": "Опиши сьогоднішню погоду та температуру.",
+    "grammar": "Погода з it",
+    "rule": "Опис погоди часто починається з it is. В усній мові це скорочується до it’s. Далі назви ознаку погоди.",
+    "words": [
+      {
+        "id": "19.1",
+        "en": "Sunny",
+        "ipa": "ˈsʌni",
+        "ua": "Сонячно"
+      },
+      {
+        "id": "19.2",
+        "en": "Cloudy",
+        "ipa": "ˈklaʊdi",
+        "ua": "Хмарно"
+      },
+      {
+        "id": "19.3",
+        "en": "Windy",
+        "ipa": "ˈwɪndi",
+        "ua": "Вітряно"
+      },
+      {
+        "id": "19.4",
+        "en": "Rainy",
+        "ipa": "ˈreɪni",
+        "ua": "Дощово"
+      },
+      {
+        "id": "19.5",
+        "en": "Hot",
+        "ipa": "hɒt",
+        "ua": "Спекотно"
+      },
+      {
+        "id": "19.6",
+        "en": "Cold",
+        "ipa": "kəʊld",
+        "ua": "Холодно"
+      },
+      {
+        "id": "19.7",
+        "en": "Warm",
+        "ipa": "wɔːm",
+        "ua": "Тепло"
+      },
+      {
+        "id": "19.8",
+        "en": "Today",
+        "ipa": "təˈdeɪ",
+        "ua": "Сьогодні"
+      }
+    ],
+    "examples": [
+      {
+        "en": "It is sunny today.",
+        "ipa": "ɪt ɪz ˈsʌni təˈdeɪ",
+        "ua": "Сьогодні сонячно.",
+        "options": [
+          "is",
+          "are",
+          "am"
+        ],
+        "prompt": "It ___ sunny today."
+      },
+      {
+        "en": "Is it windy?",
+        "ipa": "ɪz ɪt ˈwɪndi",
+        "ua": "Вітряно?",
+        "options": [
+          "Is",
+          "Are",
+          "Am"
+        ],
+        "prompt": "___ it windy?"
+      }
+    ],
+    "dialogue": [
+      {
+        "question": {
+          "en": "What is the weather like?",
+          "ipa": "wɒt ɪz ðə ˈweðə laɪk",
+          "ua": "Яка погода?"
+        },
+        "answer": {
+          "en": "It is cold and rainy.",
+          "ipa": "ɪt ɪz kəʊld ən ˈreɪni",
+          "ua": "Холодно й дощово."
+        }
+      },
+      {
+        "question": {
+          "en": "Is it warm today?",
+          "ipa": "ɪz ɪt wɔːm təˈdeɪ",
+          "ua": "Сьогодні тепло?"
+        },
+        "answer": {
+          "en": "No, it is cold.",
+          "ipa": "nəʊ ɪt ɪz kəʊld",
+          "ua": "Ні, холодно."
+        }
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "title": "Що я вмію",
+    "description": "Розкажи про свої вміння й запитай про чужі.",
+    "grammar": "Уміння з can",
+    "rule": "Після can вживай дієслово без to та закінчення s для всіх осіб. Для запитання почни з Can. Для заперечення кажи can’t.",
+    "words": [
+      {
+        "id": "20.1",
+        "en": "Swim",
+        "ipa": "swɪm",
+        "ua": "Плавати"
+      },
+      {
+        "id": "20.2",
+        "en": "Run",
+        "ipa": "rʌn",
+        "ua": "Бігати"
+      },
+      {
+        "id": "20.3",
+        "en": "Cook",
+        "ipa": "kʊk",
+        "ua": "Готувати їжу"
+      },
+      {
+        "id": "20.4",
+        "en": "Drive",
+        "ipa": "draɪv",
+        "ua": "Керувати авто"
+      },
+      {
+        "id": "20.5",
+        "en": "Dance",
+        "ipa": "dɑːns",
+        "ua": "Танцювати"
+      },
+      {
+        "id": "20.6",
+        "en": "Sing",
+        "ipa": "sɪŋ",
+        "ua": "Співати"
+      },
+      {
+        "id": "20.7",
+        "en": "Draw",
+        "ipa": "drɔː",
+        "ua": "Малювати"
+      },
+      {
+        "id": "20.8",
+        "en": "Help",
+        "ipa": "help",
+        "ua": "Допомагати"
+      }
+    ],
+    "examples": [
+      {
+        "en": "She can swim.",
+        "ipa": "ʃiː kən swɪm",
+        "ua": "Вона вміє плавати.",
+        "options": [
+          "swim",
+          "swims",
+          "to swim"
+        ],
+        "prompt": "She can ___."
+      },
+      {
+        "en": "Can he drive?",
+        "ipa": "kən hiː draɪv",
+        "ua": "Він уміє водити авто?",
+        "options": [
+          "drive",
+          "drives",
+          "to drive"
+        ],
+        "prompt": "Can he ___?"
+      }
+    ],
+    "dialogue": [
+      {
+        "question": {
+          "en": "Can you cook?",
+          "ipa": "kən juː kʊk",
+          "ua": "Ти вмієш готувати?"
+        },
+        "answer": {
+          "en": "Yes, I can.",
+          "ipa": "jes aɪ kæn",
+          "ua": "Так, умію."
+        }
+      },
+      {
+        "question": {
+          "en": "Can you sing?",
+          "ipa": "kən juː sɪŋ",
+          "ua": "Ти вмієш співати?"
+        },
+        "answer": {
+          "en": "No, I can’t.",
+          "ipa": "nəʊ aɪ kɑːnt",
+          "ua": "Ні, не вмію."
+        }
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "title": "Вільний час",
+    "description": "Обговори улюблені заняття й відпочинок.",
+    "grammar": "Звички інших людей",
+    "rule": "Коли розповідаєш про звички однієї людини з he або she, до більшості дієслів додай s. Для watch закінчення буде es.",
+    "words": [
+      {
+        "id": "21.1",
+        "en": "Music",
+        "ipa": "ˈmjuːzɪk",
+        "ua": "Музика"
+      },
+      {
+        "id": "21.2",
+        "en": "Film",
+        "ipa": "fɪlm",
+        "ua": "Фільм"
+      },
+      {
+        "id": "21.3",
+        "en": "Game",
+        "ipa": "ɡeɪm",
+        "ua": "Гра"
+      },
+      {
+        "id": "21.4",
+        "en": "To read",
+        "ipa": "tə riːd",
+        "ua": "Читати"
+      },
+      {
+        "id": "21.5",
+        "en": "Listen",
+        "ipa": "ˈlɪsən",
+        "ua": "Слухати"
+      },
+      {
+        "id": "21.6",
+        "en": "Watch",
+        "ipa": "wɒtʃ",
+        "ua": "Дивитися"
+      },
+      {
+        "id": "21.7",
+        "en": "Play",
+        "ipa": "pleɪ",
+        "ua": "Грати"
+      },
+      {
+        "id": "21.8",
+        "en": "Rest",
+        "ipa": "rest",
+        "ua": "Відпочивати"
+      }
+    ],
+    "examples": [
+      {
+        "en": "He likes music.",
+        "ipa": "hiː laɪks ˈmjuːzɪk",
+        "ua": "Він любить музику.",
+        "options": [
+          "likes",
+          "like",
+          "liking"
+        ],
+        "prompt": "He ___ music."
+      },
+      {
+        "en": "She watches films.",
+        "ipa": "ʃiː ˈwɒtʃɪz fɪlmz",
+        "ua": "Вона дивиться фільми.",
+        "options": [
+          "watches",
+          "watch",
+          "watching"
+        ],
+        "prompt": "She ___ films."
+      }
+    ],
+    "dialogue": [
+      {
+        "question": {
+          "en": "What do you do for fun?",
+          "ipa": "wɒt də juː duː fə fʌn",
+          "ua": "Як ти розважаєшся?"
+        },
+        "answer": {
+          "en": "I play games.",
+          "ipa": "aɪ pleɪ ɡeɪmz",
+          "ua": "Я граю в ігри."
+        }
+      },
+      {
+        "question": {
+          "en": "What does your friend do?",
+          "ipa": "wɒt dəz jɔː frend duː",
+          "ua": "Що робить твій друг?"
+        },
+        "answer": {
+          "en": "He listens to music.",
+          "ipa": "hiː ˈlɪsənz tə ˈmjuːzɪk",
+          "ua": "Він слухає музику."
+        }
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "title": "У спортзалі",
+    "description": "Запитай про тренування й опиши свій режим.",
+    "grammar": "Запитання з does",
+    "rule": "З he або she у запитанні про звичку вживай does. Після does основне дієслово залишається в початковій формі.",
+    "words": [
+      {
+        "id": "22.1",
+        "en": "Gym",
+        "ipa": "dʒɪm",
+        "ua": "Спортзал"
+      },
+      {
+        "id": "22.2",
+        "en": "Train",
+        "ipa": "treɪn",
+        "ua": "Тренуватися"
+      },
+      {
+        "id": "22.3",
+        "en": "Walk",
+        "ipa": "wɔːk",
+        "ua": "Гуляти"
+      },
+      {
+        "id": "22.4",
+        "en": "Exercise",
+        "ipa": "ˈeksəsaɪz",
+        "ua": "Вправа"
+      },
+      {
+        "id": "22.5",
+        "en": "Strong",
+        "ipa": "strɒŋ",
+        "ua": "Сильний"
+      },
+      {
+        "id": "22.6",
+        "en": "Often",
+        "ipa": "ˈɒfən",
+        "ua": "Часто"
+      },
+      {
+        "id": "22.7",
+        "en": "Sometimes",
+        "ipa": "ˈsʌmtaɪmz",
+        "ua": "Іноді"
+      },
+      {
+        "id": "22.8",
+        "en": "Never",
+        "ipa": "ˈnevə",
+        "ua": "Ніколи"
+      }
+    ],
+    "examples": [
+      {
+        "en": "Does he go to the gym?",
+        "ipa": "dəz hiː ɡəʊ tə ðə dʒɪm",
+        "ua": "Він ходить до спортзалу?",
+        "options": [
+          "Does",
+          "Do",
+          "Is"
+        ],
+        "prompt": "___ he go to the gym?"
+      },
+      {
+        "en": "Does she train here?",
+        "ipa": "dəz ʃiː treɪn hɪə",
+        "ua": "Вона тут тренується?",
+        "options": [
+          "train",
+          "trains",
+          "training"
+        ],
+        "prompt": "Does she ___ here?"
+      }
+    ],
+    "dialogue": [
+      {
+        "question": {
+          "en": "How often do you train?",
+          "ipa": "haʊ ˈɒfən də juː treɪn",
+          "ua": "Як часто ти тренуєшся?"
+        },
+        "answer": {
+          "en": "I train twice a week.",
+          "ipa": "aɪ treɪn twaɪs ə wiːk",
+          "ua": "Я тренуюся двічі на тиждень."
+        }
+      },
+      {
+        "question": {
+          "en": "Does your friend run?",
+          "ipa": "dəz jɔː frend rʌn",
+          "ua": "Твій друг бігає?"
+        },
+        "answer": {
+          "en": "Yes, he does.",
+          "ipa": "jes hiː dʌz",
+          "ua": "Так, бігає."
+        }
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "title": "Моя робота",
+    "description": "Назви професію й місце роботи.",
+    "grammar": "Професії",
+    "rule": "Для назви професії однієї людини після be постав a або an. Для множини артикль a не потрібен.",
+    "words": [
+      {
+        "id": "23.1",
+        "en": "Developer",
+        "ipa": "dɪˈveləpə",
+        "ua": "Розробник"
+      },
+      {
+        "id": "23.2",
+        "en": "Teacher",
+        "ipa": "ˈtiːtʃə",
+        "ua": "Вчитель"
+      },
+      {
+        "id": "23.3",
+        "en": "Engineer",
+        "ipa": "ˌendʒɪˈnɪə",
+        "ua": "Інженер"
+      },
+      {
+        "id": "23.4",
+        "en": "Student",
+        "ipa": "ˈstjuːdənt",
+        "ua": "Студент"
+      },
+      {
+        "id": "23.5",
+        "en": "Office",
+        "ipa": "ˈɒfɪs",
+        "ua": "Офіс"
+      },
+      {
+        "id": "23.6",
+        "en": "Team",
+        "ipa": "tiːm",
+        "ua": "Команда"
+      },
+      {
+        "id": "23.7",
+        "en": "Job",
+        "ipa": "dʒɒb",
+        "ua": "Робота, посада"
+      },
+      {
+        "id": "23.8",
+        "en": "At home",
+        "ipa": "ət həʊm",
+        "ua": "Удома"
+      }
+    ],
+    "examples": [
+      {
+        "en": "I am a developer.",
+        "ipa": "aɪ əm ə dɪˈveləpə",
+        "ua": "Я розробник.",
+        "options": [
+          "a",
+          "an",
+          "two"
+        ],
+        "prompt": "I am ___ developer."
+      },
+      {
+        "en": "She is an engineer.",
+        "ipa": "ʃiː ɪz ən ˌendʒɪˈnɪə",
+        "ua": "Вона інженерка.",
+        "options": [
+          "an",
+          "a",
+          "two"
+        ],
+        "prompt": "She is ___ engineer."
+      }
+    ],
+    "dialogue": [
+      {
+        "question": {
+          "en": "What do you do?",
+          "ipa": "wɒt də juː duː",
+          "ua": "Ким ти працюєш?"
+        },
+        "answer": {
+          "en": "I am a teacher.",
+          "ipa": "aɪ əm ə ˈtiːtʃə",
+          "ua": "Я вчитель."
+        }
+      },
+      {
+        "question": {
+          "en": "Where do you work?",
+          "ipa": "weə də juː wɜːk",
+          "ua": "Де ти працюєш?"
+        },
+        "answer": {
+          "en": "I work at home.",
+          "ipa": "aɪ wɜːk ət həʊm",
+          "ua": "Я працюю вдома."
+        }
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "title": "За комп’ютером",
+    "description": "Попроси колегу відкрити файл або надіслати лист.",
+    "grammar": "Прохання з can",
+    "rule": "Почни з Can you, а потім назви дію у початковій формі. Якщо звертаєшся з проханням, додай please.",
+    "words": [
+      {
+        "id": "24.1",
+        "en": "File",
+        "ipa": "faɪl",
+        "ua": "Файл"
+      },
+      {
+        "id": "24.2",
+        "en": "Screen",
+        "ipa": "skriːn",
+        "ua": "Екран"
+      },
+      {
+        "id": "24.3",
+        "en": "Laptop",
+        "ipa": "ˈlæptɒp",
+        "ua": "Ноутбук"
+      },
+      {
+        "id": "24.4",
+        "en": "Password",
+        "ipa": "ˈpɑːswɜːd",
+        "ua": "Пароль"
+      },
+      {
+        "id": "24.5",
+        "en": "Email",
+        "ipa": "ˈiːmeɪl",
+        "ua": "Електронний лист"
+      },
+      {
+        "id": "24.6",
+        "en": "Open",
+        "ipa": "ˈəʊpən",
+        "ua": "Відкривати"
+      },
+      {
+        "id": "24.7",
+        "en": "To close",
+        "ipa": "tə kləʊz",
+        "ua": "Закривати"
+      },
+      {
+        "id": "24.8",
+        "en": "Send",
+        "ipa": "send",
+        "ua": "Надсилати"
+      }
+    ],
+    "examples": [
+      {
+        "en": "Can you open the file?",
+        "ipa": "kən juː ˈəʊpən ðə faɪl",
+        "ua": "Можеш відкрити файл?",
+        "options": [
+          "open",
+          "opens",
+          "to open"
+        ],
+        "prompt": "Can you ___ the file?"
+      },
+      {
+        "en": "Can you send an email?",
+        "ipa": "kən juː send ən ˈiːmeɪl",
+        "ua": "Можеш надіслати лист?",
+        "options": [
+          "send",
+          "sends",
+          "sending"
+        ],
+        "prompt": "Can you ___ an email?"
+      }
+    ],
+    "dialogue": [
+      {
+        "question": {
+          "en": "Can you see my screen?",
+          "ipa": "kən juː siː maɪ skriːn",
+          "ua": "Бачиш мій екран?"
+        },
+        "answer": {
+          "en": "Yes, I can see it.",
+          "ipa": "jes aɪ kən siː ɪt",
+          "ua": "Так, я його бачу."
+        }
+      },
+      {
+        "question": {
+          "en": "Can you close the file, please?",
+          "ipa": "kən juː kləʊz ðə faɪl pliːz",
+          "ua": "Можеш закрити файл, будь ласка?"
+        },
+        "answer": {
+          "en": "Yes, of course.",
+          "ipa": "jes əv kɔːs",
+          "ua": "Так, звісно."
+        }
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "title": "Робочий дзвінок",
+    "description": "Попроси повторити фразу або говорити повільніше.",
+    "grammar": "Коли щось незрозуміло",
+    "rule": "У Present Simple після I для заперечення звичайної дії постав don’t перед дієсловом. Щоб ввічливо перепитати, використай Could you та дієслово.",
+    "words": [
+      {
+        "id": "25.1",
+        "en": "Understand",
+        "ipa": "ˌʌndəˈstænd",
+        "ua": "Розуміти"
+      },
+      {
+        "id": "25.2",
+        "en": "Repeat",
+        "ipa": "rɪˈpiːt",
+        "ua": "Повторювати"
+      },
+      {
+        "id": "25.3",
+        "en": "Slowly",
+        "ipa": "ˈsləʊli",
+        "ua": "Повільно"
+      },
+      {
+        "id": "25.4",
+        "en": "Again",
+        "ipa": "əˈɡen",
+        "ua": "Знову"
+      },
+      {
+        "id": "25.5",
+        "en": "Hear",
+        "ipa": "hɪə",
+        "ua": "Чути"
+      },
+      {
+        "id": "25.6",
+        "en": "Question",
+        "ipa": "ˈkwestʃən",
+        "ua": "Запитання"
+      },
+      {
+        "id": "25.7",
+        "en": "Answer",
+        "ipa": "ˈɑːnsə",
+        "ua": "Відповідь"
+      },
+      {
+        "id": "25.8",
+        "en": "Sorry",
+        "ipa": "ˈsɒri",
+        "ua": "Вибачте"
+      }
+    ],
+    "examples": [
+      {
+        "en": "I don’t understand.",
+        "ipa": "aɪ dəʊnt ˌʌndəˈstænd",
+        "ua": "Я не розумію.",
+        "options": [
+          "don’t",
+          "doesn’t",
+          "am"
+        ],
+        "prompt": "I ___ understand."
+      },
+      {
+        "en": "Could you repeat that?",
+        "ipa": "kʊd juː rɪˈpiːt ðæt",
+        "ua": "Можете повторити це?",
+        "options": [
+          "repeat",
+          "repeats",
+          "to repeat"
+        ],
+        "prompt": "Could you ___ that?"
+      }
+    ],
+    "dialogue": [
+      {
+        "question": {
+          "en": "Can you hear me?",
+          "ipa": "kən juː hɪə miː",
+          "ua": "Ви мене чуєте?"
+        },
+        "answer": {
+          "en": "Yes, I can hear you.",
+          "ipa": "jes aɪ kən hɪə juː",
+          "ua": "Так, я вас чую."
+        }
+      },
+      {
+        "question": {
+          "en": "Do you understand?",
+          "ipa": "də juː ˌʌndəˈstænd",
+          "ua": "Ви розумієте?"
+        },
+        "answer": {
+          "en": "Sorry, could you speak slowly, please?",
+          "ipa": "ˈsɒri kʊd juː spiːk ˈsləʊli pliːz",
+          "ua": "Вибачте, можете говорити повільно?"
+        }
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "title": "Просто зараз",
+    "description": "Скажи, що робиш саме цієї миті.",
+    "grammar": "Тривалий теперішній час",
+    "rule": "Для дії, яка відбувається зараз, постав am, is або are й додай до дієслова закінчення -ing. Наприклад, work перетворюється на working.",
+    "words": [
+      {
+        "id": "26.1",
+        "en": "Now",
+        "ipa": "naʊ",
+        "ua": "Зараз"
+      },
+      {
+        "id": "26.2",
+        "en": "Study",
+        "ipa": "ˈstʌdi",
+        "ua": "Вчитися"
+      },
+      {
+        "id": "26.3",
+        "en": "Write",
+        "ipa": "raɪt",
+        "ua": "Писати"
+      },
+      {
+        "id": "26.4",
+        "en": "Talk",
+        "ipa": "tɔːk",
+        "ua": "Розмовляти"
+      },
+      {
+        "id": "26.5",
+        "en": "Wait",
+        "ipa": "weɪt",
+        "ua": "Чекати"
+      },
+      {
+        "id": "26.6",
+        "en": "Eat",
+        "ipa": "iːt",
+        "ua": "Їсти"
+      },
+      {
+        "id": "26.7",
+        "en": "Drink",
+        "ipa": "drɪŋk",
+        "ua": "Пити"
+      },
+      {
+        "id": "26.8",
+        "en": "Sleep",
+        "ipa": "sliːp",
+        "ua": "Спати"
+      }
+    ],
+    "examples": [
+      {
+        "en": "I am working now.",
+        "ipa": "aɪ əm ˈwɜːkɪŋ naʊ",
+        "ua": "Я зараз працюю.",
+        "options": [
+          "am",
+          "is",
+          "are"
+        ],
+        "prompt": "I ___ working now."
+      },
+      {
+        "en": "They are waiting here.",
+        "ipa": "ðeɪ ɑː ˈweɪtɪŋ hɪə",
+        "ua": "Вони зараз чекають тут.",
+        "options": [
+          "waiting",
+          "wait",
+          "waits"
+        ],
+        "prompt": "They are ___ here."
+      }
+    ],
+    "dialogue": [
+      {
+        "question": {
+          "en": "What are you doing?",
+          "ipa": "wɒt ɑː juː ˈduːɪŋ",
+          "ua": "Що ти зараз робиш?"
+        },
+        "answer": {
+          "en": "I am studying English.",
+          "ipa": "aɪ əm ˈstʌdiɪŋ ˈɪŋɡlɪʃ",
+          "ua": "Я вчу англійську."
+        }
+      },
+      {
+        "question": {
+          "en": "Is she sleeping?",
+          "ipa": "ɪz ʃiː ˈsliːpɪŋ",
+          "ua": "Вона спить?"
+        },
+        "answer": {
+          "en": "No, she is writing.",
+          "ipa": "nəʊ ʃiː ɪz ˈraɪtɪŋ",
+          "ua": "Ні, вона пише."
+        }
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "title": "Як минув день?",
+    "description": "Згадай, де ти був учора і як почувався.",
+    "grammar": "Минулий час be",
+    "rule": "Про минуле з I, he, she, it кажи was. З you, we, they вживай were. Для запитання постав was або were на початок.",
+    "words": [
+      {
+        "id": "27.1",
+        "en": "Yesterday",
+        "ipa": "ˈjestədeɪ",
+        "ua": "Учора"
+      },
+      {
+        "id": "27.2",
+        "en": "Last night",
+        "ipa": "lɑːst naɪt",
+        "ua": "Учора ввечері"
+      },
+      {
+        "id": "27.3",
+        "en": "Last week",
+        "ipa": "lɑːst wiːk",
+        "ua": "Минулого тижня"
+      },
+      {
+        "id": "27.4",
+        "en": "At work",
+        "ipa": "ət wɜːk",
+        "ua": "На роботі"
+      },
+      {
+        "id": "27.5",
+        "en": "Free",
+        "ipa": "friː",
+        "ua": "Вільний"
+      },
+      {
+        "id": "27.6",
+        "en": "Ill",
+        "ipa": "ɪl",
+        "ua": "Хворий"
+      },
+      {
+        "id": "27.7",
+        "en": "Good",
+        "ipa": "ɡʊd",
+        "ua": "Хороший"
+      },
+      {
+        "id": "27.8",
+        "en": "Bad",
+        "ipa": "bæd",
+        "ua": "Поганий"
+      }
+    ],
+    "examples": [
+      {
+        "en": "I was busy yesterday.",
+        "ipa": "aɪ wəz ˈbɪzi ˈjestədeɪ",
+        "ua": "Учора я був зайнятий.",
+        "options": [
+          "was",
+          "were",
+          "am"
+        ],
+        "prompt": "I ___ busy yesterday."
+      },
+      {
+        "en": "They were at work last night.",
+        "ipa": "ðeɪ wər ət wɜːk lɑːst naɪt",
+        "ua": "Учора ввечері вони були на роботі.",
+        "options": [
+          "were",
+          "was",
+          "are"
+        ],
+        "prompt": "They ___ at work last night."
+      }
+    ],
+    "dialogue": [
+      {
+        "question": {
+          "en": "Where were you yesterday?",
+          "ipa": "weə wə juː ˈjestədeɪ",
+          "ua": "Де ти був учора?"
+        },
+        "answer": {
+          "en": "I was at home.",
+          "ipa": "aɪ wəz ət həʊm",
+          "ua": "Я був удома."
+        }
+      },
+      {
+        "question": {
+          "en": "How was your day?",
+          "ipa": "haʊ wəz jɔː deɪ",
+          "ua": "Як пройшов твій день?"
+        },
+        "answer": {
+          "en": "It was good, thank you.",
+          "ipa": "ɪt wəz ɡʊd θæŋk juː",
+          "ua": "Добре, дякую."
+        }
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "title": "Плани на завтра",
+    "description": "Домовся про зустріч і розкажи про свої плани.",
+    "grammar": "Наміри з going to",
+    "rule": "Для плану обери am, is або are, додай going to та початкову форму дієслова. Щоб запитати про план, перенеси форму be перед дійовою особою.",
+    "words": [
+      {
+        "id": "28.1",
+        "en": "Tomorrow",
+        "ipa": "təˈmɒrəʊ",
+        "ua": "Завтра"
+      },
+      {
+        "id": "28.2",
+        "en": "Tonight",
+        "ipa": "təˈnaɪt",
+        "ua": "Сьогодні ввечері"
+      },
+      {
+        "id": "28.3",
+        "en": "Next week",
+        "ipa": "nekst wiːk",
+        "ua": "Наступного тижня"
+      },
+      {
+        "id": "28.4",
+        "en": "Meet",
+        "ipa": "miːt",
+        "ua": "Зустрічатися"
+      },
+      {
+        "id": "28.5",
+        "en": "Visit",
+        "ipa": "ˈvɪzɪt",
+        "ua": "Відвідувати"
+      },
+      {
+        "id": "28.6",
+        "en": "Travel",
+        "ipa": "ˈtrævəl",
+        "ua": "Подорожувати"
+      },
+      {
+        "id": "28.7",
+        "en": "Learn",
+        "ipa": "lɜːn",
+        "ua": "Вивчати"
+      },
+      {
+        "id": "28.8",
+        "en": "Together",
+        "ipa": "təˈɡeðə",
+        "ua": "Разом"
+      }
+    ],
+    "examples": [
+      {
+        "en": "I am going to study tomorrow.",
+        "ipa": "aɪ əm ˈɡəʊɪŋ tə ˈstʌdi təˈmɒrəʊ",
+        "ua": "Я планую завтра вчитися.",
+        "options": [
+          "am",
+          "is",
+          "are"
+        ],
+        "prompt": "I ___ going to study tomorrow."
+      },
+      {
+        "en": "We are going to meet tonight.",
+        "ipa": "wiː ɑː ˈɡəʊɪŋ tə miːt təˈnaɪt",
+        "ua": "Ми плануємо зустрітися сьогодні ввечері.",
+        "options": [
+          "meet",
+          "meets",
+          "meeting"
+        ],
+        "prompt": "We are going to ___ tonight."
+      }
+    ],
+    "dialogue": [
+      {
+        "question": {
+          "en": "What are you going to do tomorrow?",
+          "ipa": "wɒt ɑː juː ˈɡəʊɪŋ tə duː təˈmɒrəʊ",
+          "ua": "Що ти плануєш робити завтра?"
+        },
+        "answer": {
+          "en": "I am going to visit a friend.",
+          "ipa": "aɪ əm ˈɡəʊɪŋ tə ˈvɪzɪt ə frend",
+          "ua": "Я планую відвідати друга."
+        }
+      },
+      {
+        "question": {
+          "en": "Are you going to travel together?",
+          "ipa": "ɑː juː ˈɡəʊɪŋ tə ˈtrævəl təˈɡeðə",
+          "ua": "Ви плануєте подорожувати разом?"
+        },
+        "answer": {
+          "en": "Yes, we are.",
+          "ipa": "jes wiː ɑː",
+          "ua": "Так, плануємо."
+        }
+      }
+    ]
+  }
+]
