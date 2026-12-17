@@ -97,6 +97,8 @@ const EnglishUI = (() => {
     dlg.close();
     screen = page;
     view = {};
+    if (page === "lesson" && !retry)
+      view = { ...state.attempts[current]?.draft };
     render();
     document.documentElement.scrollTop = 0;
   }
@@ -136,7 +138,7 @@ const EnglishUI = (() => {
     const a = state.attempts[l.id],
       r = state.finished[l.id];
     return btn(
-      "en-learn",
+      r && !a ? "en-result" : "en-learn",
       `<i class="en-no ${r ? "passed" : ""}">${r ? ic("check", 19) : pad(l.id)}</i><span class="grow">${esc(l.title)}<small>${esc(l.grammar)}</small></span><span class="lesson-status">${a ? "Продовжити" : r ? r.correct + " / " + r.total : l.words.length + " карток"}</span>${ic("next")}`,
       "en-row",
       l.id,
@@ -200,9 +202,17 @@ const EnglishUI = (() => {
       $("#wordlist").innerHTML = wordRows();
       front();
     }
-    if (ev.target.id === "spellInput") view.text = ev.target.value;
+    if (ev.target.id === "spellInput") {
+      view.text = ev.target.value;
+      persistStep();
+    }
   });
 
+  function persistStep() {
+    if (screen !== "lesson" || retry || !state.attempts[current]) return;
+    state.attempts[current].draft = { ...view };
+    save();
+  }
   function practice() {
     const lesson = lessons[current - 1],
       attempt = retry ? state.finished[current] : state.attempts[current],
@@ -333,6 +343,11 @@ const EnglishUI = (() => {
     if (retry) {
       if (!record.correct) retry.remaining.push(retry.indices[retry.at]);
       retry.at++;
+      // Keep misses and unattempted tasks if the user leaves mid-review.
+      state.finished[current].remaining = [
+        ...retry.remaining,
+        ...retry.indices.slice(retry.at),
+      ];
       retry.answer = null;
       if (retry.at >= retry.indices.length) {
         state.finished[current].remaining = retry.remaining;
@@ -342,6 +357,7 @@ const EnglishUI = (() => {
         return;
       }
     } else {
+      delete attempt.draft;
       attempt.index++;
       if (attempt.index === tasks.length) {
         const result = E.result(tasks, attempt);
@@ -372,7 +388,7 @@ const EnglishUI = (() => {
    ${meter(r.correct, r.total)}
    <p>У результат входять граматика, аудіювання та письмо. Діалог і картки ти оцінюєш сам.</p>
    ${r.remaining.length ? `<h3>Ще потренувати · ${r.remaining.length}</h3>${r.remaining.map((index) => phrase(tasks[index].item)).join("")}` : "<h3>Усі перевірені вправи виконано правильно.</h3>"}
-   <div class="en-actions">${r.remaining.length ? btn("en-retry", "Повторити складне", "primary") : n ? btn("en-learn", "Наступний урок", "primary", n.id) : ""}${btn("en-course", "До курсу", "soft")}${btn("en-calendar", "Календар", "soft")}</div></article>`;
+   <div class="en-actions">${r.remaining.length ? btn("en-retry", "Повторити складне", "primary") : n ? btn("en-learn", "Наступний урок", "primary", n.id) : ""}${btn("en-learn", "Пройти ще раз", "soft", current)}${btn("en-course", "До курсу", "soft")}${btn("en-calendar", "Календар", "soft")}</div></article>`;
   }
   function reviewPage() {
     const w = queue.list[queue.i];
@@ -394,7 +410,8 @@ const EnglishUI = (() => {
     learn(id);
   }
   function begin(id) {
-    const ref = planned();
+    const running = db.active?.ref;
+    const ref = running && item(running)[1]?.k === "en" ? running : planned();
     if (!db.active || db.active.ref === ref) startFrom(ref, id);
     else {
       linked = null;
@@ -420,6 +437,10 @@ const EnglishUI = (() => {
     if (a === "en-calendar" || a === "en-course") return leave(a.slice(3));
     if (a === "en-dictionary" || a === "en-sounds") return show(a.slice(3));
     if (a === "en-learn") return begin(+id);
+    if (a === "en-result") {
+      current = +id;
+      return show("finish");
+    }
     if (a === "en-clock" && linked) return toggleTimer(linked);
     if (a === "en-speed") {
       state.speed =
@@ -492,6 +513,17 @@ const EnglishUI = (() => {
     if (a === "en-add") (view.order ??= []).push(+id);
     if (a === "en-undo") view.order.splice(+id, 1);
     if (a === "en-clear") view.order = [];
+    if (
+      [
+        "en-hint",
+        "en-transcript",
+        "en-add",
+        "en-undo",
+        "en-clear",
+        "en-flip",
+      ].includes(a)
+    )
+      persistStep();
     if (a === "en-order")
       return grade(view.order.map((i) => practice().task.pieces[i]).join(" "));
     if (a === "en-sample") {

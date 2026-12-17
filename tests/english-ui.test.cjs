@@ -187,3 +187,40 @@ test("playback prioritizes local UK voice, respects selected rate, no microphone
   assert.equal(voice.text, "Hello");
   assert.equal(voice.rate, 0.65);
 });
+test("a spelling draft and requested hint survive work interruptions", (t) => {
+  const state = E.blank();
+  const tasks = E.buildTasks(course[0], 14);
+  const i = tasks.findIndex((t) => t.type === "spell");
+  state.attempts[1] = { ...E.newAttempt(14), index: i };
+  const a = load(t, { [englishKey]: state });
+  a.act("course");
+  a.act("learn", 1);
+  a.q("#spellInput").value = "in progress";
+  a.q("#spellInput").dispatchEvent(new a.w.Event("input", { bubbles: true }));
+  a.act("hint");
+  const b = load(t, { [englishKey]: a.read() });
+  b.act("course");
+  b.act("learn", 1);
+  assert.equal(b.q("#spellInput").value, "in progress");
+  b.q("#spellInput").value = tasks[i].answer;
+  b.q("#spellForm").requestSubmit();
+  assert.ok(b.q(".feedback.assisted"));
+});
+test("completed lessons open the saved result, remaining mistakes persist during retry", (t) => {
+  const state = E.blank(),
+    seed = 7;
+  state.finished[1] = { correct: 12, total: 14, seed, remaining: [9, 10] };
+  const a = load(t, { [englishKey]: state });
+  a.act("course");
+  a.act("result", 1);
+  a.act("retry");
+  const task = E.buildTasks(course[0], seed)[9];
+  a.act("choice", task.options.indexOf(task.answer));
+  a.act("next");
+  a.act("course");
+  a.act("result", 1);
+  assert.deepEqual(a.read().finished[1].remaining, [10]);
+  assert.equal(a.read().finished[1].correct, 12);
+  a.act("learn", 1);
+  assert.equal(a.q(".wordtitle strong").textContent, "Hello");
+});
