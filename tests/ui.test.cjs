@@ -72,3 +72,26 @@ test('checking a lesson affects only its own date and can be undone',t=>{
  act('prev');click('.task .checkbox');assert.equal(q('.task.checked'),null)
 })
 
+test('weekly changes affect future instances but not past or customized days',t=>{
+ const {q,click,act,submit}=load(t)
+ const future=add(thisMonday,7),custom=add(thisMonday,14),past=add(thisMonday,-7)
+ act('next');act('next');act('pick',custom);click('.taskinfo');submit({title:'Одна дата'})
+ act('template');act('weekday','0');act('tmplEdit','0~0');submit({title:'Новий шаблон'})
+ act('close');act('prev');assert.match(q('.taskinfo').textContent,/Новий шаблон/)
+ act('next');assert.match(q('.taskinfo').textContent,/Одна дата/)
+ act('prev');act('prev');act('prev')
+ assert.equal(q('.selected').dataset.id,past)
+ assert.doesNotMatch(q('.taskinfo').textContent,/Новий шаблон/)
+})
+test('rest and reduced schedules keep completed events; template can be restored',t=>{
+ const {q,click,act}=load(t)
+ act('pick',thisMonday);click('.task .checkbox')
+ act('daymenu');act('light')
+ assert.match(q('.plan').textContent,/30 хв/)
+ assert.match(q('.checked').textContent,/2 год 30 хв/)
+ act('daymenu');act('rest')
+ assert.ok(q('.checked'));assert.equal(q('.task:not(.checked)'),null)
+ act('daymenu');act('restore')
+ assert.ok(q('.checked'));assert.match(q('.plan').textContent,/Спортзал/)
+})
+
