@@ -193,3 +193,33 @@ header:empty {
     height: 84px;
   }
 }
+.guest-copy {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+  background: #eeebff;
+  border: 1px solid #ded8ff;
+  border-radius: 16px;
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+.guest-copy p {
+  margin: 4px 0 0;
+  color: #5d5c75;
+}
+.setupHero p {
+  max-width: 58%;
+}
+@media (max-width: 590px) {
+  .guest-copy {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .setupHero button {
+    padding-inline: 9px;
+    font-size: 12px;
+  }
+}

@@ -178,3 +178,29 @@ test("a version conflict is shown without pretending a save succeeded", async (t
   assert.match(q("#toast").textContent, /вкладці/);
   assert.equal(w.localStorage.length, 0);
 });
+test("a failed guest copy cannot be sent inadvertently with the next edit", async (t) => {
+  const guest = { [calendar]: { "note.sample": "guest-only" } };
+  const { w, q, click, requests } = await open(t, {
+    signedIn: true,
+    guest,
+    onRequest: async (r) =>
+      r.body.calendar["note.sample"] ? { error: "server" } : { revision: 1 },
+  });
+  assert.match(q(".plan").textContent, /Поки немає/);
+  click(".guest-copy button");
+  w.confirm = () => true;
+  click("#importGuest");
+  await next();
+  assert.equal(requests[0].body.calendar["note.sample"], "guest-only");
+  assert(!q("#importGuest").disabled);
+  click("[data-a=close]");
+  click(".toolbar [data-a=add]");
+  q("#edit").requestSubmit();
+  await next();
+  assert(!requests[1].body.calendar["note.sample"]);
+  assert.equal(q(".guest-copy"), null);
+  assert.deepEqual(
+    JSON.parse(w.localStorage.getItem(calendar)),
+    guest[calendar],
+  );
+});

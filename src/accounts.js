@@ -172,7 +172,7 @@ const Accounts = (() => {
       location.reload();
       return;
     }
-    const canImport = !user.revision && !dirty && hasLocal();
+    const canImport = importAvailable();
     pop(
       "Мій акаунт",
       `<p class="profile-email">${esc(user.email)}</p>
@@ -188,18 +188,29 @@ const Accounts = (() => {
           )
         )
           return;
-        e.currentTarget.disabled = true;
+        const button = e.currentTarget;
+        if (!importAvailable()) return;
+        button.disabled = true;
         try {
-          for (const [key, section] of Object.entries(sections))
-            user.progress[section] = JSON.parse(
-              localStorage.getItem(key) || "{}",
-            );
-          dirty = true;
-          if (await flush()) location.reload();
-          else $("#accountIssue").textContent = errorText(problem);
-        } catch {
-          $("#accountIssue").textContent =
-            "Не вдалося прочитати гостьові дані.";
+          const transfer = { revision: 0 };
+          for (const [key, section] of Object.entries(sections)) {
+            const sectionData = JSON.parse(localStorage.getItem(key) || "{}");
+            if (
+              !sectionData ||
+              typeof sectionData !== "object" ||
+              Array.isArray(sectionData)
+            )
+              throw new Error("Invalid guest data");
+            transfer[section] = sectionData;
+          }
+          // A failed copy must never be retried as an ordinary account edit.
+          await request("progress", transfer);
+          location.reload();
+        } catch (err) {
+          $("#accountIssue").textContent = err.code
+            ? errorText(err.code)
+            : "Копіювання не вдалося. Перевір з’єднання та гостьові дані.";
+          button.disabled = false;
         }
       };
     $("#logout").onclick = async (e) => {
@@ -224,6 +235,9 @@ const Accounts = (() => {
       }
     };
   }
+  function importAvailable() {
+    return user && !user.revision && !dirty && hasLocal();
+  }
   function hasLocal() {
     try {
       return Object.keys(sections).some(
@@ -235,6 +249,14 @@ const Accounts = (() => {
   }
   function attach() {
     if ($("#profile")) $("#profile").onclick = panel;
+    if (importAvailable() && $(".gridbox")) {
+      const banner = document.createElement("aside");
+      banner.className = "guest-copy";
+      banner.innerHTML =
+        '<div><strong>У браузері є гостьовий прогрес</strong><p>До першої зміни в новому акаунті можна скопіювати свій календар та англійську.</p></div><button type="button" class="soft">Переглянути</button>';
+      banner.querySelector("button").onclick = panel;
+      $(".gridbox").before(banner);
+    }
     report();
   }
   async function start(boot) {
