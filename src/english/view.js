@@ -4,7 +4,7 @@ const EnglishUI = (() => {
     lessons = EnglishCourse,
     words = lessons.flatMap((l) => l.words);
   const storageKey = "studyflow.english.v1";
-  let state = restoreCourse(),
+  let state,
     screen = "calendar",
     current = 1,
     linked = null,
@@ -75,7 +75,7 @@ const EnglishUI = (() => {
     try {
       return {
         ...E.blank(),
-        ...JSON.parse(localStorage.getItem(storageKey) || "{}"),
+        ...JSON.parse(Accounts.read(storageKey) || "{}"),
       };
     } catch {
       return E.blank();
@@ -83,7 +83,7 @@ const EnglishUI = (() => {
   }
   function save() {
     try {
-      localStorage.setItem(storageKey, JSON.stringify(state));
+      Accounts.write(storageKey, state);
     } catch {
       storage = false;
       toast("У браузері неможливо зберегти результат. Не закривай сторінку.");
@@ -543,7 +543,7 @@ const EnglishUI = (() => {
     if (document.hidden) media.cleanup();
   });
   window.addEventListener("storage", (event) => {
-    if (event.key === storageKey) {
+    if (!Accounts.authenticated() && event.key === storageKey) {
       state = restoreCourse();
       if (screen !== "calendar") {
         linked = null;
@@ -554,6 +554,9 @@ const EnglishUI = (() => {
     }
   });
   return {
+    load: () => {
+      state = restoreCourse();
+    },
     beforeRender: media.cleanup,
     nav,
     page,
