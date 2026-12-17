@@ -39,6 +39,7 @@ export function build() {
     [
       "calendar",
       "icons",
+      "accounts",
       "app",
       "english/engine",
       "english/media",
@@ -49,7 +50,11 @@ export function build() {
   return read("index.html")
     .replace(
       "/*STYLES*/",
-      () => fonts + read("styles.css") + read("english/styles.css"),
+      () =>
+        fonts +
+        read("styles.css") +
+        read("english/styles.css") +
+        read("accounts.css"),
     )
     .replace("/*CODE*/", () => js)
     .replace("<!--LICENSE-->", () => "<!--" + read("fonts/OFL.txt") + "-->");
