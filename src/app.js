@@ -26,7 +26,7 @@ function persist(){
 }
 function set(k,v){if(v===null)delete db[k];else db[k]=v;persist()}
 function render(){
- root.innerHTML=`<div class="wrap top">${btn('now',brand+'StudyFlow','brand')}<div class="sublabel">${ic('cal')}Календар навчання</div><div class="tools"><span class="local">${ic('folder',17)}${storage?'На пристрої':'Без збереження'}</span></div></div>`
+ root.innerHTML=`<div class="wrap top">${btn('now',brand+'StudyFlow','brand')}<div class="sublabel">${ic('cal')}Календар навчання</div><div class="tools">${db.active?btn('start',ic('pause',16)+'<b data-counter="'+db.active.ref+'">'+clock(seconds(db.active.ref))+'</b>','soft running',db.active.ref,'Призупинити таймер'):' '}<span class="local">${ic('folder',17)}${storage?'На пристрої':'Без збереження'}</span></div></div>`
  main.innerHTML=calendar()
 }
 function template(i,when=today()){
@@ -40,8 +40,8 @@ function updateTemplate(i,slots){
 const plan=s=>get('d.'+s,template(week(s),s)).slice().sort((a,b)=>a.time.localeCompare(b.time)),done=(s,e)=>!!get('done.'+s+'.'+e.id)
 const topic=e=>e.note||({js:'Веб і JavaScript',en:'Англійська A1',py:'Теорія та практика',ai:'Машинне навчання',gym:'Тренування',other:'Власний план'})[e.k]
 function hero(){
- const a=plan(sel),c=a.filter(e=>done(sel,e)).length
- return `<section class="hero"><div class="kicker">${a.length?'ПЛАН НА ДЕНЬ':'ЧАС ДЛЯ СЕБЕ'}</div><h2>${a.length?fmt(totalMinutes(a)):'Вихідний'}</h2><p>${a.length?'Виконано '+c+' з '+a.length:'Сьогодні можна відпочити.'}</p>${a.length?meter(c,a.length):''}${cat}</section>`
+ const a=plan(sel),c=a.filter(e=>done(sel,e)).length,spent=a.reduce((n,e)=>n+seconds(sel+'~'+e.id),0)
+ return `<section class="hero"><div class="kicker">${a.length?'ПЛАН НА ДЕНЬ':'ЧАС ДЛЯ СЕБЕ'}</div><h2>${a.length?fmt(totalMinutes(a)):'Вихідний'}</h2><p>${a.length?'Виконано '+c+' з '+a.length:'Сьогодні можна відпочити.'}</p>${a.length?meter(c,a.length):''}${a.length?'<div class="total">За таймером <b id="total">'+clock(spent)+'</b></div>':''}${cat}</section>`
 }
 
 function slot(s,e,mini=false){
@@ -63,27 +63,39 @@ let mini=mode==='month',d=date(sel),dates=visibleDays(sel,mode),start=dates[0],l
  ${list.length?list.map(e=>daily(e,sel)).join(''):`<div class="empty">${sleepy}<h3>Вільний день</h3><p>Можна відпочити або додати коротке заняття.</p>${btn('add','Додати заняття','soft',sel)}</div>`}</section>${hero()}</div>`
 }
 function daily(e,s){let id=s+'~'+e.id,ok=done(s,e)
- return `<div class="task ${ok?'checked':''}">${btn('done',ok?ic('check',15):'','checkbox '+(ok?'yes':''),id,ok?'Зняти відмітку':'Позначити виконаним')}${btn('open',badge(e.k)+`<span class="grow"><b>${esc(label(e))}</b><small>${esc(topic(e,s))}</small></span><span class="duration">${fmt(e.len)}<small>${e.time} – ${end(e)}</small></span>`,'taskinfo',id)}${ib('open','edit','Змінити заняття',id)}</div>`}
+ return `<div class="task ${ok?'checked':''}">${btn('done',ok?ic('check',15):'','checkbox '+(ok?'yes':''),id,ok?'Зняти відмітку':'Позначити виконаним')}${btn('open',badge(e.k)+`<span class="grow"><b>${esc(label(e))}</b><small>${esc(topic(e,s))}</small>${seconds(id)||db.active?.ref===id?`<small class="spent" data-counter="${id}">${clock(seconds(id))}</small>`:''}</span><span class="duration">${fmt(e.len)}<small>${e.time} – ${end(e)}</small></span>`,'taskinfo',id)}${ib('start',db.active?.ref===id?'pause':ok?'repeat':'play',db.active?.ref===id?'Пауза':ok?'Знову розпочати заняття':'Розпочати',id,'round'+(db.active?.ref===id?' running':''))}</div>`}
 function item(ref){let [s,id]=ref.split('~');return [s,plan(s).find(e=>e.id===id)]}
 function editEvent(s,e,idx){
  let rec=idx!==undefined,t=e||{k:'js',time:'18:00',len:60}
  pop((rec?dnames[idx]+' · ':'')+(e?'Змінити заняття':'Додати заняття'),`<form id="edit"><label>Напрям<select name="k">${Object.entries(tracks).map(([k,n])=>`<option value="${k}" ${k===t.k?'selected':''}>${n}</option>`).join('')}</select></label>
  <label>Назва або курс<input name="title" maxlength="60" placeholder="Наприклад, курс Docker" value="${esc(t.title)}"></label><label>Тема<input name="note" maxlength="120" placeholder="Наприклад, змінні та типи даних" value="${esc(t.note)}"></label>
  ${rec?'':`<label>Дата<input name="s" type="date" min="2020-01-01" max="2099-12-31" required value="${s}"></label>`}<div class="pair"><label>Початок<input type="time" name="time" value="${t.time}" required></label><label>Тривалість, хв<input type="number" min="5" max="600" step="1" name="len" required value="${t.len}"></label></div>
- <div id="issue" role="alert"></div><div class="line actions">${e?btn('del','Видалити','danger'):'<span></span>'}<button class="primary">Зберегти</button></div></form>`)
+ ${e&&!rec?timeFields(s,e):''}<div id="issue" role="alert"></div><div class="line actions">${e?btn('del','Видалити','danger'):'<span></span>'}<button class="primary">Зберегти</button></div></form>`)
  let f=$('#edit')
  if(!e)f.elements.k.onchange=()=>f.elements.len.value=({en:25,gym:60,js:120,py:120,ai:90,other:60})[f.elements.k.value]
  const finish=()=>{dlg.close();render();if(rec)templateView(idx)}
- const remove=()=>{if(rec)updateTemplate(idx,template(idx).filter(r=>r.id!==e.id));else{set('done.'+s+'.'+e.id,null);set('d.'+s,plan(s).filter(r=>r.id!==e.id))}}
- if(e)$('[data-a="del"]').onclick=()=>{if(!confirm(rec?'Прибрати це заняття з щотижневого шаблону?':'Прибрати це заняття з плану?'))return;remove();finish()}
+ const source=e&&!rec?s+'~'+e.id:null
+ const remove=()=>{if(rec)updateTemplate(idx,template(idx).filter(r=>r.id!==e.id));else{if(db.active?.ref===source)pause();delete db['seconds.'+source];delete db['note.'+source];set('done.'+s+'.'+e.id,null);set('d.'+s,plan(s).filter(r=>r.id!==e.id))}}
+ if(e)$('[data-a="del"]').onclick=()=>{if(!confirm(rec?'Прибрати це заняття з щотижневого шаблону?' :'Видалити заняття, його час і нотатки?'))return;remove();finish()}
  f.onsubmit=ev=>{
  ev.preventDefault();let data=Object.fromEntries(new FormData(f)),dest=data.s;delete data.s
+ const {minutes,memo}=data
+ delete data.minutes
+ delete data.memo
  data.len=+data.len;data.title=data.title.trim();data.note=data.note.trim()
  let same=rec||s===dest
  let a=(rec?template(idx):plan(dest)).filter(r=>!e||!same||r.id!==e.id)
  const err=validate(data,a);if(err){$('#issue').textContent=err;return}
  data.id=same&&e?e.id:uid()
- if(e&&!same){const ok=done(s,e);remove();if(ok)set('done.'+dest+'.'+data.id,true)}
+ if(source){
+  const manual=String(minutes)!==f.elements.minutes.defaultValue
+  if(db.active?.ref===source&&(manual||!same))pause()
+  const savedSeconds=manual?Number(minutes)*60:seconds(source)
+  if(!same){const ok=done(s,e);remove();if(ok)set('done.'+dest+'.'+data.id,true)}
+  const target=dest+'~'+data.id
+  if(manual||!same) db['seconds.'+target]=savedSeconds
+  db['note.'+target]=memo.trim()
+ }
  if(!rec)sel=dest
  const sorted=[...a,data].sort((a,b)=>a.time.localeCompare(b.time))
  if(rec) updateTemplate(idx,sorted)
@@ -109,7 +121,9 @@ function boot(){
  else if(a==='tmplEdit'){let [i,j]=id.split('~');return editEvent(null,template(+i)[j],+i)}
  else if(a==='close')return dlg.close()
  else if(a==='open')return editEvent(...item(id))
+ else if(a==='start')return toggleTimer(id)
  else if(a==='done'){
+   if(db.active?.ref===id)pause()
    const [s,e]=item(id)
    set('d.'+s,plan(s))
    set('done.'+s+'.'+e.id,!done(s,e))
@@ -117,6 +131,7 @@ function boot(){
  else return
  render()
  })
+ setInterval(tick,1000)
  window.addEventListener('storage',e=>{if(e.key===key&&!dlg.open){db=restore();render()}})
  render()
 }
@@ -128,18 +143,60 @@ function templateView(i=week(sel)){
 }
 
 function daymenu(){
- pop('План на '+longDay(sel),`<p>Зміни на одну дату. Завершені заняття збережуться.</p>${btn('light','Скоротити заняття до 30 хв','soft full')}${btn('rest','Взяти вихідний','soft full')}${btn('restore','Повернути розклад із шаблону','soft full')}`)
+ pop('План на '+longDay(sel),`<p>Зміни на одну дату. Завершені заняття й записи з часом або нотатками збережуться.</p>${btn('light','Скоротити заняття до 30 хв','soft full')}${btn('rest','Взяти вихідний','soft full')}${btn('restore','Повернути розклад із шаблону','soft full')}`)
 }
 function changeDay(a){
- const list=plan(sel),fixed=list.filter(e=>done(sel,e))
+ const list=plan(sel),fixed=list.filter(e=>keep(sel,e))
  if(a==='restore'){
   if(!confirm('Повернути шаблон? Разові зміни та невиконані додаткові заняття буде скасовано.'))return
   const base=template(week(sel),sel).filter(t=>!fixed.some(f=>f.id===t.id||collision(t,f)))
   set('d.'+sel,fixed.length?[...fixed,...base]:null)
  }else if(a==='rest'){
-  if(!confirm('Звільнити день? Незавершені заняття на цю дату буде прибрано.'))return
+  if(!confirm('Звільнити день? Нерозпочаті заняття без нотаток буде прибрано.'))return
   set('d.'+sel,fixed)
  }else set('d.'+sel,list.map(e=>fixed.includes(e)?e:{...e,len:Math.min(e.len,30)}))
  dlg.close();render()
 }
+
+function clock(seconds){
+ return [Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(pad).join(':')
+}
+function seconds(ref){
+ const active=db.active
+ const current=active?.ref===ref?Math.max(0,Math.floor((Date.now()-active.start)/1000)):0
+ return get('seconds.'+ref,0)+current
+}
+function pause(){
+ if(!db.active)return
+ const {ref}=db.active
+ db['seconds.'+ref]=seconds(ref)
+ delete db.active
+ persist()
+}
+function toggleTimer(ref){
+ const [s,e]=item(ref)
+ if(!e)return
+ const running=db.active?.ref===ref
+ pause()
+ if(!running){
+  db['d.'+s]=plan(s)
+  db['done.'+s+'.'+e.id]=false
+  db.active={ref,start:Date.now()}
+  persist()
+ }
+ render()
+}
+function tick(){
+ if(!db.active)return
+ const ref=db.active.ref
+ const value=clock(seconds(ref))
+ document.querySelectorAll('[data-counter]').forEach(n=>{if(n.dataset.counter===ref)n.textContent=value})
+ if($('#total'))$('#total').textContent=clock(plan(sel).reduce((n,e)=>n+seconds(sel+'~'+e.id),0))
+}
+function timeFields(s,e){
+ const ref=s+'~'+e.id
+ return `<label>Фактичний час, хв<input name="minutes" type="number" min="0" max="99999" value="${Math.floor(seconds(ref)/60)}" required></label>
+ <label>На чому зупинився<textarea name="memo" rows="2" maxlength="1200" placeholder="Що повторити наступного разу?">${esc(get('note.'+ref,''))}</textarea></label>`
+}
+function keep(s,e){return done(s,e)||seconds(s+'~'+e.id)>0||!!get('note.'+s+'~'+e.id)||db.active?.ref===s+'~'+e.id}
 
