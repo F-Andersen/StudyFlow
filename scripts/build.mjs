@@ -34,8 +34,14 @@ export function build() {
       );
     })
     .join("\n");
+  const chapters = JSON.stringify(
+    JSON.parse(read("roadmaps/chapters.json")),
+  ).replaceAll("<", "\\u003c");
   const js =
     data +
+    "const BookChapters=" +
+    chapters +
+    ";" +
     [
       "calendar",
       "icons",
@@ -44,6 +50,8 @@ export function build() {
       "english/engine",
       "english/media",
       "english/view",
+      "roadmaps/topics",
+      "roadmaps/view",
     ]
       .map((n) => read(n + ".js"))
       .join("\n;\n");
@@ -54,7 +62,8 @@ export function build() {
         fonts +
         read("styles.css") +
         read("english/styles.css") +
-        read("accounts.css"),
+        read("accounts.css") +
+        read("roadmaps/styles.css"),
     )
     .replace("/*CODE*/", () => js)
     .replace("<!--LICENSE-->", () => "<!--" + read("fonts/OFL.txt") + "-->");
