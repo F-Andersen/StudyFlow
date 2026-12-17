@@ -71,8 +71,9 @@ function set(k, v) {
   persist();
 }
 function render() {
-  root.innerHTML = `<div class="wrap top">${btn("now", brand + "StudyFlow", "brand")}<div class="sublabel">${ic("cal")}Календар навчання</div><div class="tools">${db.active ? btn("start", ic("pause", 16) + '<b data-counter="' + esc(db.active.ref) + '">' + clock(seconds(db.active.ref)) + "</b>", "soft running", db.active.ref, "Призупинити таймер") : " "}<span class="local">${ic("folder", 17)}${storage ? "На пристрої" : "Без збереження"}</span></div></div>`;
-  main.innerHTML = calendar();
+  root.innerHTML = `<div class="wrap top">${btn("now", brand + "StudyFlow", "brand")}${EnglishUI.nav()}<div class="tools">${db.active ? btn("start", ic("pause", 16) + '<b data-counter="' + esc(db.active.ref) + '">' + clock(seconds(db.active.ref)) + "</b>", "soft running", db.active.ref, "Призупинити таймер") : " "}<span class="local">${ic("folder", 17)}${storage ? "На пристрої" : "Без збереження"}</span></div></div>`;
+  main.innerHTML = EnglishUI.isOpen() ? EnglishUI.page() : calendar();
+  if (EnglishUI.isOpen()) EnglishUI.front();
 }
 function template(i, when = today()) {
   const versions = get("rules." + i, []);
@@ -90,11 +91,11 @@ const plan = (s) =>
       .slice()
       .sort((a, b) => a.time.localeCompare(b.time)),
   done = (s, e) => !!get("done." + s + "." + e.id);
-const topic = (e) =>
+const topic = (e, s) =>
   e.note ||
   {
     js: "Веб і JavaScript",
-    en: "Англійська A1",
+    en: get("studied." + s + "~" + e.id, EnglishUI.topic()),
     py: "Теорія та практика",
     ai: "Машинне навчання",
     gym: "Тренування",
@@ -213,6 +214,7 @@ function editEvent(s, e, idx) {
       if (db.active?.ref === source) pause();
       delete db["seconds." + source];
       delete db["note." + source];
+      delete db["studied." + source];
       set("done." + s + "." + e.id, null);
       set(
         "d." + s,
@@ -260,6 +262,9 @@ function editEvent(s, e, idx) {
       const savedSeconds = manual ? Number(minutes) * 60 : seconds(source);
       if (!same) {
         const ok = done(s, e);
+        const studied = get("studied." + source);
+        if (studied && data.k === "en")
+          db["studied." + dest + "~" + data.id] = studied;
         remove();
         if (ok) set("done." + dest + "." + data.id, true);
       }
@@ -280,6 +285,11 @@ function boot() {
     if (!b) return;
     const a = b.dataset.a,
       id = b.dataset.id;
+    if (a.startsWith("en-")) return EnglishUI.action(a, id, b);
+    if (a === "now" && EnglishUI.isOpen()) {
+      sel = today();
+      return EnglishUI.leave("calendar");
+    }
     if (a === "pick") sel = id;
     else if (a === "now") sel = today();
     else if (a === "mode") mode = id;
@@ -296,8 +306,11 @@ function boot() {
       return editEvent(null, template(+i)[j], +i);
     } else if (a === "close") return dlg.close();
     else if (a === "open") return editEvent(...item(id));
-    else if (a === "start") return toggleTimer(id);
-    else if (a === "done") {
+    else if (a === "start") {
+      if (item(id)[1]?.k === "en" && db.active?.ref !== id)
+        return EnglishUI.startFrom(id);
+      return toggleTimer(id);
+    } else if (a === "done") {
       if (db.active?.ref === id) pause();
       const [s, e] = item(id);
       set("d." + s, plan(s));
