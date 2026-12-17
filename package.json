@@ -1,7 +1,7 @@
 {
   "name": "studyflow",
-  "version": "0.2.0",
-  "description": "Offline study calendar and English A1 practice",
+  "version": "0.3.0",
+  "description": "Study calendar and English A1 with private local accounts and offline guest practice",
   "private": true,
   "scripts": {
     "build": "node scripts/build.mjs",
