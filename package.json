@@ -6,10 +6,11 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test tests/*.test.cjs",
-    "format": "prettier --write src/*.js src/*.css src/english/*.js src/english/*.css scripts/*.mjs tests/*.cjs"
+    "format": "prettier --write server.mjs src/*.js src/*.css src/english/*.js src/english/*.css scripts/*.mjs tests/*.cjs",
+    "start": "node server.mjs"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.13.0"
   },
   "devDependencies": {
     "jsdom": "26.1.0",
