@@ -95,3 +95,40 @@ test('rest and reduced schedules keep completed events; template can be restored
  assert.ok(q('.checked'));assert.match(q('.plan').textContent,/Спортзал/)
 })
 
+test('timer survives a reload, switches between tasks and stops on completion',t=>{
+ const {w,act,click,snapshot}=load(t)
+ const initial=Date.now()
+ w.Date.now=()=>initial
+ act('pick',thisMonday);click('.task .round')
+ const b=load(t,snapshot())
+ b.w.Date.now=()=>initial+65000
+ b.act('pick',thisMonday)
+ assert.equal(b.q('.spent').textContent,'00:01:05')
+ b.click('.task + .task .round')
+ b.w.Date.now=()=>initial+125000
+ b.click('.task + .task .checkbox')
+ assert.equal(b.q('.tools .running'),null)
+ assert.equal(b.q('#total').textContent,'00:02:05')
+ assert.equal(b.q('.spent').textContent,'00:01:05')
+})
+test('moving an appointment preserves manual time, notes and completion',t=>{
+ const {q,click,act,submit}=load(t)
+ act('pick',thisMonday)
+ click('.task .checkbox')
+ click('.taskinfo')
+ submit({s:add(thisMonday,6),minutes:'43',memo:'Наступного разу — DOM'})
+ assert.equal(q('.checked .spent').textContent,'00:43:00')
+ assert.equal(q('#total').textContent,'00:43:00')
+ click('.taskinfo')
+ assert.equal(q('textarea').value,'Наступного разу — DOM')
+ act('close');act('pick',thisMonday)
+ assert.equal(q('#total').textContent,'00:00:00')
+})
+test('changing a day to rest preserves any notes or tracked time',t=>{
+ const {q,click,act,submit}=load(t)
+ act('pick',thisMonday);click('.taskinfo')
+ submit({memo:'Ще практика'})
+ act('daymenu');act('rest')
+ assert.match(q('.taskinfo').textContent,/JavaScript/)
+ assert.equal(q('.task + .task'),null)
+})
