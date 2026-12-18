@@ -35,6 +35,46 @@ const Roadmaps = (() => {
       p.id,
     );
   }
+  const recommendations = {
+    js: [
+      "Основи веброзробки · MDN",
+      "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started",
+      "Створи просту сторінку. Знайди її запит у Network і поясни, які файли завантажив браузер.",
+    ],
+    mdn: [
+      "Практика JavaScript · MDN",
+      "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting",
+      "Почни зі змінних і типів. Зміни значення у прикладі й перед запуском передбач результат.",
+    ],
+    book: [
+      "Сучасний підручник з JavaScript",
+      "https://uk.javascript.info/",
+      "Прочитай перший розділ українською. У читальні відкрий редактор і самостійно відтвори приклад.",
+    ],
+    py: [
+      "CS50P · Harvard",
+      "https://cs50.harvard.edu/python/",
+      "Почни з функцій і змінних. Напиши програму, яка вітає тебе на ім’я.",
+    ],
+    ai: [
+      "Learn the Basics · PyTorch",
+      "https://docs.pytorch.org/tutorials/beginner/basics/intro.html",
+      "Після основ Python і масивів NumPy створи перший тензор і перевір його форму.",
+    ],
+    en: [
+      "Аудіювання A1 · British Council",
+      "https://learnenglish.britishcouncil.org/free-resources/listening/a1",
+      "Послухай короткий діалог двічі. Запиши три знайомі слова та повтори одну репліку вголос.",
+    ],
+  };
+  function guide(key) {
+    const [label, url, hint] = recommendations[key];
+    return `<article>${link(url, label)}<p>${esc(hint)}</p></article>`;
+  }
+  function suggested(id) {
+    if (id && !recommendations[id]) return "";
+    return `<details class="suggested ${id ? "" : "card"}"><summary>${id ? "Рекомендований курс" : "З чого почати · рекомендовані курси"}</summary><div>${(id ? [id] : Object.keys(recommendations)).map(guide).join("")}</div></details>`;
+  }
   function home() {
     const n = EnglishUI.completeCount();
     return `<div class="toolbar"><h1>Дорожні карти</h1>${btn("map-create", ic("plus") + "Свій курс", "primary")}</div>
@@ -44,7 +84,7 @@ const Roadmaps = (() => {
         `<span class="line">${badge("en")}<span class="route-source">Курс A1</span>${ic("next")}</span><strong>Англійська</strong><span class="route-current">${n === 28 ? "Усі уроки завершено" : "Далі · " + esc(EnglishUI.topic())}</span>
       ${meter(n, 28)}<span class="line"><span>${n} з 28 уроків</span><b>${Math.round((n / 28) * 100)}%</b></span>`,
         "card route",
-      )}</section>`;
+      )}</section>${suggested()}`;
   }
   function link(url, label) {
     if (!/^(?:https?:\/\/|\/book#|JavaScript-offline\.html#)/i.test(url))
@@ -125,6 +165,7 @@ const Roadmaps = (() => {
       <div class="route-actions">${btn("map-check", ok ? "Скасувати відмітку" : ic("check") + "Завершити тему", ok ? "soft" : "primary", t.id)}
       ${btn("map-plan", ic("cal") + "До плану", "soft", t.id)}</div>
       ${p.id === "js" ? '<p class="route-info">Теми з LearnHarness позначай вручну. Відповіді з чату сюди не копіюються.</p>' : ""}
+      ${suggested(p.id)}
     </section><section class="card topic-list"><div class="route-filter"><input type="search" id="route-search" aria-label="Пошук тем" placeholder="Знайти тему" value="${esc(query)}">
       <select id="route-status" aria-label="Статус теми">${[
         ["all", "Усі теми"],

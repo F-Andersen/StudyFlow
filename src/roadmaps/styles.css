@@ -309,3 +309,43 @@
     flex-grow: 1.2;
   }
 }
+.route-grid {
+  padding-bottom: 20px;
+}
+.suggested {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+.suggested.card {
+  margin: 0 0 45px;
+  padding: 18px 22px;
+}
+.suggested summary {
+  cursor: pointer;
+  color: #5341bd;
+  font-weight: 750;
+  font-size: 15px;
+}
+.suggested summary:hover {
+  text-decoration: underline;
+}
+.suggested > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+.suggested article p {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.suggested a {
+  text-align: left;
+  font-size: 14px;
+  padding: 0;
+  border: 0;
+  line-height: 1.4;
+  background: none;
+}
