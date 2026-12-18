@@ -14,6 +14,54 @@ const uniqueKeys = (...items) => [
   ...new Set(items.flatMap((item) => Object.keys(item ?? {}))),
 ];
 
+// Group dependent calendar keys before merging. A deletion on one device
+// must conflict with a new memo or time entry on the other device.
+function attributes(date, id) {
+  const ref = date + "~" + id;
+  return {
+    done: "done." + date + "." + id,
+    seconds: "seconds." + ref,
+    note: "note." + ref,
+    studied: "studied." + ref,
+  };
+}
+function pack(snapshot) {
+  const copy = structuredClone(snapshot);
+  const data = copy.calendar;
+  for (const [key, events] of Object.entries(data)) {
+    if (!key.startsWith("d.")) continue;
+    for (const e of events) {
+      e.tracking = {};
+      for (const [name, source] of Object.entries(
+        attributes(key.slice(2), e.id),
+      )) {
+        if (Object.hasOwn(data, source)) e.tracking[name] = data[source];
+        delete data[source];
+      }
+    }
+  }
+  return copy;
+}
+function unpack(progress) {
+  const data = progress.calendar;
+  for (const [key, events] of Object.entries(data)) {
+    if (!key.startsWith("d.")) continue;
+    for (const e of events) {
+      for (const [name, target] of Object.entries(
+        attributes(key.slice(2), e.id),
+      )) {
+        if (Object.hasOwn(e.tracking, name)) data[target] = e.tracking[name];
+      }
+      delete e.tracking;
+    }
+  }
+  if (data.active?.ref?.includes("~")) {
+    const [s, id] = data.active.ref.split("~");
+    if (!data["d." + s]?.some((event) => event.id === id)) delete data.active;
+  }
+  return progress;
+}
+
 // The same weekly slot ID can mean different subjects on independently set up devices.
 // Preserve references when assigning the incoming dated slot a separate ID.
 function separateSlots(base, left, right) {
@@ -33,24 +81,15 @@ function separateSlots(base, left, right) {
       const prior = date + "~" + id;
       const updated = date + "~" + next;
       if (right.active?.ref === prior) right.active.ref = updated;
-      for (const prefix of [
-        "done." + date + ".",
-        "note." + date + "~",
-        "seconds." + date + "~",
-        "studied." + date + "~",
-      ]) {
-        if (Object.hasOwn(right, prefix + id)) {
-          right[prefix + next] = right[prefix + id];
-          delete right[prefix + id];
-        }
-      }
     }
   }
 }
 
 // Compare each field to the last mutually accepted snapshot. Absence is a deletion.
 export function mergeProgress(base, local, remote, prefer = null) {
-  const incoming = structuredClone(remote);
+  const incoming = pack(remote);
+  base = pack(base);
+  local = pack(local);
   separateSlots(base.calendar, local.calendar, incoming.calendar);
   const conflicts = [];
   function conflict(path, a, b) {
@@ -96,10 +135,35 @@ export function mergeProgress(base, local, remote, prefer = null) {
           fields(path, asMap(prior), asMap(a), asMap(b), (p, old, x, y) => {
             if (same(x, y) || same(y, old)) return x;
             if (same(x, old)) return y;
+            if (x && y && x.tracking && y.tracking) {
+              const { tracking: xt, ...xe } = x,
+                { tracking: yt, ...ye } = y;
+              if (same(xe, ye))
+                return {
+                  ...xe,
+                  tracking: visit([...p, "tracking"], old?.tracking, xt, yt),
+                };
+            }
             return conflict(p, x, y);
           }),
         ).sort(byTime);
-        if (overlaps(items)) return conflict(path, a, b);
+        if (overlaps(items)) {
+          const colliding = items.filter((item) =>
+            items.some((other) => other !== item && collision(item, other)),
+          );
+          const ids = new Set(colliding.map((item) => item.id));
+          const chosen = conflict(
+            path,
+            a.filter((item) => ids.has(item.id)),
+            b.filter((item) => ids.has(item.id)),
+          );
+          const result = [
+            ...items.filter((item) => !ids.has(item.id)),
+            ...chosen,
+          ].sort(byTime);
+          if (overlaps(result)) return conflict(path, a, b);
+          return result;
+        }
         return items;
       }
     }
@@ -113,6 +177,6 @@ export function mergeProgress(base, local, remote, prefer = null) {
       return a < b ? a : b;
     return conflict(path, a, b);
   }
-  const progress = visit([], base, local, incoming);
+  const progress = unpack(structuredClone(visit([], base, local, incoming)));
   return { progress, conflicts };
 }

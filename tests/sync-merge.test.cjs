@@ -113,3 +113,42 @@ test("different lessons and non-overlapping subjects merge but collisions and co
     2,
   );
 });
+test("deleting a session while the other machine added time requires review; no orphan timer is left", () => {
+  const ref = day + "~w51",
+    base = snap({ [key]: [slot("js", "10:00")] });
+  const a = snap({ [key]: [] });
+  const b = snap({
+    ...base.calendar,
+    ["seconds." + ref]: 401,
+    ["note." + ref]: "DOM",
+    active: { ref, start: 8 },
+  });
+  assert.equal(merge(base, a, b).conflicts.length, 1);
+  assert.deepEqual(merge(base, a, b, "remote").progress, b);
+  assert.deepEqual(merge(base, a, b, "local").progress, a);
+  assert.equal(b.calendar[key][0].tracking, undefined);
+});
+test("choosing an overlapping session keeps independent appointments on the same day", () => {
+  const a = snap({ [key]: [slot("js", "10:00", "first")] });
+  const b = snap({
+    [key]: [slot("ai", "10:30", "second"), slot("py", "18:00", "last")],
+    ["seconds." + day + "~second"]: 300,
+    ["seconds." + day + "~last"]: 1200,
+  });
+  const c = merge(empty, a, b, "local").progress.calendar;
+  assert.deepEqual(
+    c[key].map((e) => e.id),
+    ["first", "last"],
+  );
+  assert.equal(c["seconds." + day + "~second"], undefined);
+  assert.equal(c["seconds." + day + "~last"], 1200);
+});
+test("notes and time for the same appointment can be edited independently", () => {
+  const ref = day + "~w51",
+    base = snap({ [key]: [slot("js", "10:00")] });
+  const a = snap({ ...base.calendar, ["seconds." + ref]: 201 });
+  const b = snap({ ...base.calendar, ["note." + ref]: "Functions" });
+  const merged = merge(base, a, b);
+  assert.equal(merged.conflicts.length, 0);
+  assert.deepEqual(merged.progress, snap({ ...a.calendar, ...b.calendar }));
+});
