@@ -46,6 +46,7 @@ export function build() {
       "calendar",
       "icons",
       "accounts",
+      "sync",
       "app",
       "english/engine",
       "english/media",

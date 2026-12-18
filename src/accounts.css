@@ -223,3 +223,71 @@ header:empty {
     font-size: 12px;
   }
 }
+.sync-controls {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.sync-controls form {
+  border-top: 1px solid var(--line);
+}
+.sync-controls pre {
+  white-space: pre-wrap;
+  background: #f4f3ff;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+.sync-controls details {
+  padding: 10px 0;
+  color: #554a90;
+}
+.sync-controls summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.sync-controls input {
+  font-family: monospace;
+}
+.sync-controls small {
+  font-size: 13px;
+}
+.sync-review {
+  max-height: 36vh;
+  overflow: auto;
+}
+.sync-change {
+  margin-bottom: 12px;
+}
+.sync-change small {
+  margin-top: 8px;
+}
+#syncNote:empty {
+  display: none;
+}
+#syncNote {
+  color: #6445bb;
+  font-size: 13px;
+  font-weight: 650;
+}
+#devices {
+  margin: 12px 0;
+}
+#profile.sync-notice {
+  position: relative;
+}
+#profile.sync-notice::after {
+  content: "";
+  position: absolute;
+  right: 1px;
+  top: 1px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #7650df;
+  border: 2px solid #fff;
+}
