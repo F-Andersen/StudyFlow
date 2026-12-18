@@ -13,52 +13,65 @@ before(async () => {
 });
 async function open(
   t,
-  { signedIn = false, guest = {}, onRequest = async () => ({}) } = {},
+  {
+    signedIn = false,
+    guest = {},
+    onRequest = async () => ({}),
+    sync = false,
+  } = {},
 ) {
   const errors = [],
     requests = [];
-  const dom = new JSDOM(html, {
-    url: "http://127.0.0.1:8734/",
-    runScripts: "dangerously",
-    virtualConsole: new VirtualConsole().on("jsdomError", (e) =>
-      errors.push(e.message),
-    ),
-    beforeParse(w) {
-      w.structuredClone = structuredClone;
-      w.HTMLDialogElement.prototype.showModal = function () {
-        this.open = true;
-      };
-      w.HTMLDialogElement.prototype.close = function () {
-        this.open = false;
-      };
-      w.confirm = () => false;
-      for (const [k, v] of Object.entries(guest))
-        w.localStorage.setItem(k, JSON.stringify(v));
-      w.fetch = async (path, opts) => {
-        if (path === "/api/session")
-          return {
-            ok: true,
-            json: async () =>
-              signedIn
-                ? {
-                    email: "person@example.test",
-                    binding: "test",
-                    revision: 0,
-                    progress: { calendar: {}, english: {} },
-                  }
-                : null,
-          };
-        const req = {
-          path,
-          body: JSON.parse(opts.body),
-          headers: opts.headers,
+  const dom = new JSDOM(
+    sync
+      ? html.replace(
+          '<html lang="uk" data-accounts>',
+          '<html lang="uk" data-accounts data-sync>',
+        )
+      : html,
+    {
+      url: "http://127.0.0.1:8734/",
+      runScripts: "dangerously",
+      virtualConsole: new VirtualConsole().on("jsdomError", (e) =>
+        errors.push(e.message),
+      ),
+      beforeParse(w) {
+        w.structuredClone = structuredClone;
+        w.HTMLDialogElement.prototype.showModal = function () {
+          this.open = true;
         };
-        requests.push(req);
-        const response = await onRequest(req);
-        return { ok: !response.error, json: async () => response };
-      };
+        w.HTMLDialogElement.prototype.close = function () {
+          this.open = false;
+        };
+        w.confirm = () => false;
+        for (const [k, v] of Object.entries(guest))
+          w.localStorage.setItem(k, JSON.stringify(v));
+        w.fetch = async (path, opts) => {
+          if (path === "/api/session")
+            return {
+              ok: true,
+              json: async () =>
+                signedIn
+                  ? {
+                      email: "person@example.test",
+                      binding: "test",
+                      revision: 0,
+                      progress: { calendar: {}, english: {} },
+                    }
+                  : null,
+            };
+          const req = {
+            path,
+            body: JSON.parse(opts.body),
+            headers: opts.headers,
+          };
+          requests.push(req);
+          const response = await onRequest(req);
+          return { ok: !response.error, json: async () => response };
+        };
+      },
     },
-  });
+  );
   const w = dom.window;
   const q = (selector) => w.document.querySelector(selector);
   const click = (s) => {
@@ -228,4 +241,70 @@ test("progress reads the signed-in profile without changes or guest leakage, the
   assert.equal(requests.length, 1);
   assert.equal(requests[0].body.calendar.goalStart, "2026-11-16");
   assert.deepEqual(JSON.parse(w.localStorage.getItem(calendar)), privateGuest);
+});
+test("unconfigured Mac offers setup without trying a remote connection or writing data", async (t) => {
+  const { q, click, requests } = await open(t, { signedIn: true });
+  click("#profile");
+  click("#devices");
+  assert.match(q(".sync-controls").textContent, /sync:setup/);
+  assert.equal(requests.length, 0);
+});
+test("linking requires explicit approval, exposes a code only on request and never writes guest storage", async (t) => {
+  const code = randomBytes(32).toString("base64url");
+  const { w, click, q, requests } = await open(t, {
+    signedIn: true,
+    sync: true,
+    onRequest: (r) =>
+      r.body.action === "status"
+        ? { linked: false, backups: [] }
+        : { linked: true, code },
+  });
+  click("#profile");
+  click("#devices");
+  await next();
+  click("#createSync");
+  assert.equal(requests.length, 1);
+  w.confirm = () => true;
+  click("#createSync");
+  await next();
+  assert.equal(requests[1].body.action, "create");
+  assert.equal(q("#syncCode").value, code);
+  assert.equal(w.localStorage.length, 0);
+  click("#syncBack");
+  await next();
+  assert(!q("#syncCode"));
+});
+test("sync displays escaped conflicts and binds the choice to the exact remote revision", async (t) => {
+  const change = {
+    path: "calendar / maps / notes / js / web",
+    local: "<img src=x>",
+    remote: "hello",
+  };
+  const { click, q, requests } = await open(t, {
+    signedIn: true,
+    sync: true,
+    onRequest: (r) =>
+      r.body.action === "run"
+        ? { conflicts: [change], count: 1, version: 7, linked: true }
+        : { linked: true, backups: [] },
+  });
+  click("#profile");
+  click("#devices");
+  await next();
+  click("#syncNow");
+  await next();
+  assert.equal(q(".sync-review img"), null);
+  assert.match(
+    q(".sync-review").textContent,
+    /Нотатка · Веброзробка · Як браузер/,
+  );
+  assert.match(q(".sync-review").textContent, /img src/);
+  click("#preferRemote");
+  await next();
+  assert.deepEqual(requests.find((r) => r.body.action === "resolve").body, {
+    action: "resolve",
+    revision: 0,
+    prefer: "remote",
+    version: 7,
+  });
 });

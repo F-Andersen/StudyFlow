@@ -78,6 +78,7 @@ const Accounts = (() => {
           const result = await request("progress", snapshot);
           user.revision = result.revision;
           problem = "";
+          DeviceSync.saved();
           dirty = Object.keys(pending).some((k) => snapshot[k] !== pending[k]);
         }
         return true;
@@ -178,8 +179,11 @@ const Accounts = (() => {
       `<p class="profile-email">${esc(user.email)}</p>
      <p id="accountIssue" role="alert">${problem ? errorText(problem) : "Календар і уроки зберігаються на цьому Mac або ПК."}</p>
      ${canImport ? '<button id="importGuest" class="soft full">Скопіювати гостьовий прогрес</button><p>Лише для порожнього акаунта. Гостьові дані залишаться у браузері.</p>' : ""}
+     <button id="devices" type="button" class="soft full">${ic("repeat", 17)}Синхронізація</button><small id="syncNote"></small>
      <button id="logout" class="primary full">Вийти з акаунта</button>`,
     );
+    $("#devices").onclick = DeviceSync.open;
+    DeviceSync.refresh();
     if (canImport)
       $("#importGuest").onclick = async (e) => {
         if (
@@ -249,6 +253,7 @@ const Accounts = (() => {
   }
   function attach() {
     if ($("#profile")) $("#profile").onclick = panel;
+    if (user) DeviceSync.refresh();
     if (importAvailable() && $(".gridbox")) {
       const banner = document.createElement("aside");
       banner.className = "guest-copy";
@@ -293,6 +298,14 @@ const Accounts = (() => {
     try {
       guest = sessionStorage.getItem(guestKey) === "1";
     } catch {}
+    if (user)
+      DeviceSync.start({
+        linked: user.linked,
+        call: (data) => request("sync", data),
+        flush,
+        revision: () => user.revision,
+        pending: () => dirty || !!saving,
+      });
     if (user || guest) boot();
     else welcome(boot);
   }

@@ -177,3 +177,178 @@ test("optional resources expose only the reader and require a bound session for 
   assert.equal((await guest("learnharness", {})).status, 200);
   assert.equal(calls, 1);
 });
+
+function relay() {
+  const boxes = new Map();
+  let offline = false;
+  const send = async (packet) => {
+    if (offline) throw Object.assign(new Error("offline"), { sync: true });
+    const current = boxes.get(packet.box) ?? { version: 0 };
+    if (packet.data && current.version === packet.version) {
+      const version = current.version + 1;
+      boxes.set(packet.box, { version, data: packet.data });
+      return { version, stored: true };
+    }
+    return current.version === packet.version
+      ? { version: current.version }
+      : current;
+  };
+  return { syncTransport: send, boxes, disconnect: (v) => (offline = v) };
+}
+async function device(t, transport) {
+  const server = await setup(t, ":memory:", { syncTransport: transport });
+  const client = server.client(),
+    auth = creds();
+  await client("register", auth);
+  const session = async () => (await client("session")).result;
+  const sync = async (action, options = {}) =>
+    client("sync", {
+      action,
+      revision: (await session()).revision,
+      ...options,
+    });
+  const edit = async (calendar, english = {}) =>
+    client("progress", {
+      revision: (await session()).revision,
+      calendar,
+      english,
+    });
+  return { sync, edit, session, client, server, auth };
+}
+test("a second computer with another login joins, merges independent subjects, and keeps its own local backup", async (t) => {
+  const channel = relay();
+  const mac = await device(t, channel.syncTransport),
+    pc = await device(t, channel.syncTransport);
+  await mac.edit({ maps: { marks: { js: { git: "2026-12-19" } } } });
+  await pc.edit({ maps: { marks: { py: { first: "2026-12-19" } } } });
+  const { code } = (await mac.sync("create")).result;
+  assert.equal(
+    (await pc.sync("pair", { code: "badcode" })).result.error,
+    "badCode",
+  );
+  assert.equal((await pc.sync("pair", { code })).result.changed, true);
+  assert.equal((await mac.sync("auto")).result.incoming, true);
+  assert.equal((await mac.sync("run")).result.changed, true);
+  const merged = (await mac.session()).progress;
+  assert.deepEqual(merged, (await pc.session()).progress);
+  assert.deepEqual(Object.keys(merged.calendar.maps.marks).sort(), [
+    "js",
+    "py",
+  ]);
+  assert.notEqual((await mac.session()).email, (await pc.session()).email);
+  const [backup] = (await pc.sync("status")).result.backups;
+  assert.equal((await pc.sync("restore", { id: backup.id })).status, 409);
+  await pc.sync("disconnect");
+  assert.equal(
+    (await pc.sync("restore", { id: backup.id })).result.changed,
+    true,
+  );
+  assert.deepEqual(
+    Object.keys((await pc.session()).progress.calendar.maps.marks),
+    ["py"],
+  );
+  assert.deepEqual((await mac.session()).progress, merged);
+  assert.equal(
+    JSON.stringify([...channel.boxes.values()]).includes(code),
+    false,
+  );
+  assert.equal(JSON.stringify(await mac.session()).includes(code), false);
+});
+test("offline edits remain local, conflicting notes require review and stale choices are rejected", async (t) => {
+  const channel = relay(),
+    a = await device(t, channel.syncTransport),
+    b = await device(t, channel.syncTransport);
+  const state = (v) => ({ maps: { notes: { book: { intro: v } } } });
+  await a.edit(state("start"));
+  const { code } = (await a.sync("create")).result;
+  await b.sync("pair", { code });
+  channel.disconnect(true);
+  await a.edit(state("offline"));
+  assert.equal((await a.sync("auto")).status, 503);
+  assert.equal((await a.sync("status")).result.pending, true);
+  channel.disconnect(false);
+  await b.edit(state("other"));
+  await b.sync("auto");
+  const conflict = (await a.sync("run")).result;
+  assert.equal(conflict.count, 1);
+  assert.deepEqual(conflict.conflicts[0], {
+    path: "calendar / maps / notes / book / intro",
+    local: "offline",
+    remote: "other",
+  });
+  assert.deepEqual((await a.session()).progress.calendar, state("offline"));
+  await b.edit(state("newer"));
+  await b.sync("run");
+  assert.equal(
+    (await a.sync("resolve", { version: conflict.version, prefer: "local" }))
+      .result.error,
+    "reviewAgain",
+  );
+  const latest = (await a.sync("run")).result;
+  assert.equal(
+    (await a.sync("resolve", { version: latest.version, prefer: "remote" }))
+      .result.changed,
+    true,
+  );
+  assert.deepEqual((await a.session()).progress.calendar, state("newer"));
+});
+test("unconfigured, unsigned and cross-account calls cannot reach sync or access pairing keys", async (t) => {
+  const offline = await setup(t);
+  assert.equal(
+    (await offline.client()("sync", { action: "create" })).status,
+    404,
+  );
+  const channel = relay(),
+    a = await device(t, channel.syncTransport);
+  assert.equal(
+    (await a.server.client()("sync", { action: "status" })).status,
+    401,
+  );
+  await a.sync("create");
+  const other = a.server.client();
+  await other("register", creds());
+  await other("session");
+  assert.equal((await other("sync", { action: "code" })).status, 409);
+  assert.equal(
+    (
+      await a.client(
+        "sync",
+        { action: "code" },
+        { "x-studyflow-session": "wrong" },
+      )
+    ).status,
+    401,
+  );
+  assert.equal(
+    (await a.sync("run", { revision: 89 })).result.error,
+    "conflict",
+  );
+});
+test("a simultaneous local edit during a remote read prevents replacement", async (t) => {
+  const channel = relay();
+  let wait = false,
+    begin,
+    release;
+  const started = new Promise((r) => (begin = r));
+  const delayed = async (packet) => {
+    if (wait) {
+      begin();
+      await new Promise((resolve) => (release = resolve));
+    }
+    return channel.syncTransport(packet);
+  };
+  const a = await device(t, channel.syncTransport),
+    b = await device(t, delayed);
+  const { code } = (await a.sync("create")).result;
+  await b.sync("pair", { code });
+  await a.edit({ goalStart: "2026-01-01" });
+  await a.sync("run");
+  wait = true;
+  const job = b.sync("run");
+  await started;
+  assert.equal((await b.sync("run")).result.error, "syncBusy");
+  await b.edit({ local: "kept" });
+  release();
+  assert.equal((await job).result.error, "conflict");
+  assert.deepEqual((await b.session()).progress.calendar, { local: "kept" });
+});
