@@ -21,6 +21,8 @@ test("SSH arguments reject executable destinations and invalid ports", () => {
   assert.throws(() => sshTransport({ target: "host", port: 99999 }), /config/);
 });
 test("the real Python relay atomically handles concurrent writers without plaintext or secrets in the command", async (t) => {
+  if (process.platform === "win32")
+    return t.skip("Python relay integration runs on macOS or Linux");
   const home = mkdtempSync(join(tmpdir(), "sf-vault-"));
   t.after(() => rmSync(home, { recursive: true, force: true }));
   const key = newKey();

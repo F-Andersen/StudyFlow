@@ -1,12 +1,12 @@
 {
   "name": "studyflow",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Personal study calendar, progress reports, learning roadmaps and English A1 with local accounts",
   "private": true,
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test tests/*.test.cjs",
-    "format": "prettier --write server.mjs src/*.js src/*.css src/english/*.js src/english/*.css src/roadmaps/*.js src/roadmaps/*.css src/progress/*.js src/progress/*.css scripts/*.mjs tests/*.cjs",
+    "format": "prettier --write server.mjs src/*.js src/*.css src/english/*.js src/english/*.css src/roadmaps/*.js src/roadmaps/*.css src/progress/*.js src/progress/*.css sync/*.mjs scripts/*.mjs tests/*.cjs",
     "start": "node server.mjs",
     "sync:setup": "node scripts/sync-setup.mjs"
   },
