@@ -1,6 +1,6 @@
 const ProgressUI = (() => {
   let mode = "week",
-    anchor,
+    anchor = null,
     report;
   const options = {
     day: "День",
@@ -40,7 +40,9 @@ const ProgressUI = (() => {
       report.period.from <= today() && today() < report.period.until;
     const range =
       mode === "month"
-        ? months[date(anchor).getMonth()] + " " + anchor.slice(0, 4)
+        ? months[date(report.period.from).getMonth()] +
+          " " +
+          report.period.from.slice(0, 4)
         : rangeLabel(report.period);
     return `<div class="toolbar progress-head"><h1>Прогрес</h1>
     <div class="row progress-dates">${mode === "goal" ? `<b>${range}</b>` : `<div class="prevnext">${ib("progress-prev", "back", "Попередній період")}<b>${range}</b>${ib("progress-next", "next", "Наступний період")}</div>${current ? "" : btn("progress-now", "Сьогодні", "plain")}`}</div>
@@ -63,8 +65,8 @@ const ProgressUI = (() => {
     return `<div class="progress-top">
        <section class="card progress-time"><div class="line"><h2>Час навчання</h2>
        ${t.sessions && mode !== "day" ? '<span class="chart-key"><i class="budget"></i>План <i class="recorded"></i>Факт</span>' : ""}</div>
-       <div class="time-number">${timeText(t)} <span>із ${fmt(t.planned)} у плані</span></div>
-       ${t.sessions ? `<div id="progressChart">${ProgressChart.render(report.bars, mode, rangeLabel)}</div>` : `<p>На цей період немає навчальних занять.</p>${btn("progress-calendar", ic("cal", 16) + "Відкрити календар", "soft")}`}
+       <div class="time-number">${timeText(t)} ${t.sessions ? `<span>із ${fmt(t.planned)} у плані</span>` : ""}</div>
+       ${t.sessions ? `<div id="progressChart">${ProgressChart.render(report.bars, mode, rangeLabel)}</div>` : `<p>На цей період немає навчальних занять. Додай заняття до календаря, щоб порівнювати план із фактичним часом.</p><div class="progress-empty">${btn("progress-calendar", ic("cal", 16) + "Відкрити календар", "soft")}${btn("template", "Налаштувати тиждень", "plain")}</div>`}
        </section>
        <section class="card progress-results"><div class="line"><h2>Результати</h2>${btn("progress-log", "Деталі" + ic("next", 16), "plain")}</div>
        ${metric("cal", "Виконано занять", t.done + " / " + t.sessions)}
@@ -77,7 +79,7 @@ const ProgressUI = (() => {
   function courseRow(r) {
     const label = r.id === "en" ? "en-course" : "map-open";
     return `<td class="progress-course">${btn(label, badge(r.k) + `<span>${esc(r.name)}</span>` + ic("next", 15), "", r.id)}</td>
-    <td class="progress-completed"><div class="line"><span>${r.count} / ${r.size}</span><strong>${Math.round(r.pct)}%</strong></div>${meter(r.count, r.size)}</td>
+    <td class="progress-completed"><div class="line"><span>${r.count} / ${r.size}</span><strong>${percent(r.pct)}</strong></div>${meter(r.count, r.size)}</td>
     <td data-label="Практика">${r.id === "en" ? (r.exercises ? r.correct + " / " + r.exercises : "—") : r.practice}</td>
     <td data-label="Приріст" class="${r.gained ? "has-gain" : ""}">${gain(r.gain)}</td>
     <td data-label="За планом">${gain(r.expected)}</td>`;
@@ -86,19 +88,22 @@ const ProgressUI = (() => {
     const time = `<th scope="rowgroup" rowspan="${g.rows.length || 1}">${timeText(g)}<small>План · ${fmt(g.planned)}</small>${g.id === "js" ? "<small>Спільний час JS</small>" : ""}</th>`;
     return `<tbody data-group="${esc(g.id)}">${g.rows.length ? g.rows.map((r, i) => `<tr data-course="${esc(r.id)}">${i === 0 ? time : ""}${courseRow(r)}</tr>`).join("") : `<tr>${time}<td class="progress-other" colspan="5">Інші заняття без карти</td></tr>`}</tbody>`;
   }
-  function page() {
-    report = ProgressMetrics.report({
-      db,
+  function calculate(calendar, period) {
+    return ProgressMetrics.report({
+      db: calendar,
       paths: Roadmaps.paths(),
       lessons: EnglishCourse,
       finished: EnglishUI.finished(),
       today: today(),
       anchor: anchor || today(),
-      mode,
+      mode: period,
       plan,
       seconds,
       done,
     });
+  }
+  function page() {
+    report = calculate(db, mode);
     return `<div class="progress-page">${toolbar()}${overview()}
       <section class="card progress-details"><div class="line progress-heading"><h2>За дорожніми картами</h2>
       ${btn("progress-goal", ic("target", 17) + "План на пів року" + ic("edit", 15), "soft")}</div>
@@ -112,19 +117,32 @@ const ProgressUI = (() => {
       <p>На пів року від ${stamp(report.goal.from)} розподіляємо решту кожної карти пропорційно запланованим хвилинам її напряму. Наприклад, для нової карти 2 години з 100 дають орієнтир +2%. Якщо розклад зміниться, орієнтир оновиться. Риска означає, що немає плану або вибрані дати поза ціллю.</p>
       </details></section></div>`;
   }
+  function preview(input) {
+    const el = $("#goalDates");
+    if (!input.validity.valid) {
+      el.textContent = "";
+      return;
+    }
+    const model = calculate({ ...db, goalStart: input.value }, "goal");
+    const hours = model.groups
+      .filter((g) => g.goalMinutes > 0)
+      .map((g) => {
+        const name = tracks[g.id] || g.rows[0].name;
+        return `<div class="line"><span>${esc(name)}</span><b>${fmt(g.goalMinutes)}</b></div>`;
+      })
+      .join("");
+    el.innerHTML = `<strong>${rangeLabel(model.goal)}</strong>${hours || "<p>Додай заняття в календарі, щоб побачити план за напрямами.</p>"}`;
+  }
   function configure() {
     pop(
       "План на пів року",
       `<form id="progressGoal"><p>Вибери перший день. Уже пройдені до цієї дати теми врахуємо як стартовий результат.</p>
-       <label>Початок плану<input type="date" required min="2020-01-01" max="2099-12-31" name="start" value="${report.goal.from}"></label>
-       <p id="goalDates" aria-live="polite"></p><div class="line actions">${db.goalStart ? btn("progress-reset", "Від першого заняття", "plain") : "<span></span>"}<button class="primary">Зберегти</button></div></form>`,
+       <label>Початок плану<input type="date" required min="2020-01-01" max="2099-12-31" name="start" value="${esc(report.goal.from)}"></label>
+       <div id="goalDates" aria-live="polite"></div><p class="goal-note">Плановий приріст залежить від частки годин у розкладі. Якщо за пів року є лише одне заняття з предмета, на нього припаде весь залишок карти. Для рівномірного темпу налаштуй тижневий шаблон.</p><div class="line actions">${db.goalStart ? btn("progress-reset", "Від першого заняття", "plain") : "<span></span>"}<button class="primary">Зберегти</button></div></form>`,
     );
     const f = $("#progressGoal");
     const input = f.elements.start;
-    input.oninput = () =>
-      ($("#goalDates").textContent = input.validity.valid
-        ? rangeLabel(ProgressMetrics.interval(input.value, "goal", input.value))
-        : "");
+    input.oninput = () => preview(input);
     input.oninput();
     f.onsubmit = (ev) => {
       ev.preventDefault();
@@ -156,7 +174,7 @@ const ProgressUI = (() => {
   }
   function action(a, id) {
     if (a === "progress-open") {
-      anchor = today();
+      anchor = null;
       return EnglishUI.leave("progress");
     }
     if (a === "progress-log") return log();
@@ -184,12 +202,14 @@ const ProgressUI = (() => {
           : report.period.from;
       return EnglishUI.leave("calendar");
     }
-    if (a === "progress-now") anchor = today();
+    if (a === "progress-now") anchor = null;
     if (a === "progress-mode") mode = id;
     if (a === "progress-prev" || a === "progress-next") {
       const step = a === "progress-next" ? 1 : -1;
       anchor =
-        mode === "day" ? add(anchor, step) : navigate(anchor, mode, step);
+        mode === "day"
+          ? add(anchor || today(), step)
+          : navigate(anchor || today(), mode, step);
     }
     render();
   }

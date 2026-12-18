@@ -198,3 +198,28 @@ test("the chart catches up after a minute tick and leaves keyboard focus intact"
   assert.match(q(".time-bar.present").title, /00:02:15/);
   assert.equal(w.document.activeElement, q(".time-bar.present"));
 });
+test("preview shows the full time budget without saving and excludes gym", (t) => {
+  const { act, q, read, w } = open(t, {
+    blank: true,
+    ["d." + now]: [session, { ...session, id: "g", k: "gym", len: 50 }],
+  });
+  act("goal");
+  assert.match(q("#goalDates").textContent, /JavaScript1 год 30 хв/);
+  assert.doesNotMatch(q("#goalDates").textContent, /Спортзал/);
+  q("#progressGoal input").value = add(now, 1);
+  q("#progressGoal input").dispatchEvent(
+    new w.Event("input", { bubbles: true }),
+  );
+  assert.match(q("#goalDates").textContent, /Додай заняття/);
+  q("dialog [data-a=close]").click();
+  assert.equal(read().goalStart, undefined);
+});
+test("an empty profile can set a recurring schedule from progress", (t) => {
+  const { q, click } = open(t);
+  click("[data-a=template]");
+  click("[data-a=tmplAdd]");
+  q("#edit").requestSubmit();
+  click(".actions [data-a=close]");
+  assert.ok(q(".time-bar"));
+  assert.match(q(".time-number").textContent, /1 год/);
+});
