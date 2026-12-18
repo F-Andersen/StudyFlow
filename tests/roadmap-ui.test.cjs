@@ -135,3 +135,16 @@ test("custom course rejects unsafe links, keeps marks across reorder and removes
   assert.equal(read().maps.custom.length, 0);
   assert(q(".route-grid"));
 });
+test("recommendations match each subject and never expose an account to an external page", (t) => {
+  const { q, w, act } = page(t);
+  act("map-all");
+  const links = [...w.document.querySelectorAll(".suggested a")];
+  assert.equal(links.length, 6);
+  for (const a of links) {
+    assert.equal(a.protocol, "https:");
+    assert.ok(a.relList.contains("noreferrer"));
+    assert.ok(a.relList.contains("noopener"));
+  }
+  act("map-open", "py");
+  assert.equal(q(".suggested a").hostname, "cs50.harvard.edu");
+});
