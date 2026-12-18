@@ -1,0 +1,445 @@
+/* The tabs wrap as a unit so the timer and account always stay accessible. */
+@media (max-width: 1190px) {
+  .top .tabs {
+    margin-left: 0;
+    gap: 2px;
+  }
+  .top .tabs button {
+    font-size: 14px;
+    padding-inline: 9px;
+    gap: 5px;
+  }
+  #accountStatus {
+    display: none;
+  }
+}
+@media (max-width: 1000px) {
+  .top {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 0;
+  }
+  .top .tabs {
+    flex: 0 0 100%;
+    order: 3;
+    justify-content: center;
+  }
+  .top .tabs button {
+    flex: 1;
+    padding: 8px 4px;
+  }
+}
+@media (max-width: 600px) {
+  .top .tabs button {
+    flex-direction: column;
+    font-size: 12px;
+    gap: 4px;
+    line-height: 1.2;
+    white-space: normal;
+    padding: 7px 1px;
+  }
+  .top .tabs button svg {
+    display: block;
+  }
+  .top .tabs button:nth-child(3) {
+    flex-grow: 1.28;
+  }
+}
+.progress-page {
+  font-variant-numeric: tabular-nums;
+  --detail: #626781;
+}
+.progress-dates {
+  font-size: 14px;
+  margin-right: auto;
+  gap: 6px;
+}
+.progress-dates .prevnext b {
+  min-width: 132px;
+  text-align: center;
+  padding: 0 6px;
+}
+.progress-dates .plain {
+  font-size: 13px;
+}
+.progress-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(310px, 1fr);
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.progress-top .card {
+  padding: 22px 26px;
+}
+.progress-page h2 {
+  font-size: 20px;
+  letter-spacing: -0.5px;
+}
+.time-number {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin: 4px 0 10px;
+}
+.time-number b {
+  font-size: 34px;
+  letter-spacing: -1px;
+  line-height: 1.35;
+}
+.time-number span,
+.progress-time p,
+.progress-help p,
+.progress-item small {
+  font-size: 14px;
+  color: var(--detail);
+  font-weight: 600;
+}
+.progress-time .soft {
+  margin-top: 12px;
+}
+.progress-results {
+  background: linear-gradient(125deg, #f3f1ff, #f9f8ff);
+  border-color: #e2defc;
+  display: flex;
+  flex-direction: column;
+}
+.progress-results > .line {
+  margin-bottom: 8px;
+}
+.progress-results .plain {
+  font-size: 13px;
+  gap: 2px;
+}
+.result-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 0;
+  color: #555673;
+  font-size: 14px;
+  font-weight: 650;
+  flex: 1;
+}
+.result-line + .result-line {
+  border-top: 1px solid #e2e1f2;
+}
+.result-line svg {
+  color: #7563d6;
+}
+.result-line b {
+  color: #302962;
+  font-size: 18px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.progress-heading {
+  padding: 18px 24px;
+  flex-wrap: wrap;
+}
+.progress-heading button {
+  font-size: 13px;
+  padding: 9px 13px;
+  color: #5745bd;
+}
+.progress-table {
+  text-align: left;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.progress-table thead {
+  font-size: 12px;
+  color: var(--detail);
+  background: #f8f8fc;
+}
+.progress-table :is(th, td) {
+  padding: 12px 14px;
+  border-top: 1px solid var(--line);
+}
+.progress-table th:first-child {
+  padding-left: 26px;
+  width: 18%;
+}
+.progress-table tbody th {
+  font-size: 16px;
+}
+.progress-table th small {
+  font-size: 12px;
+  color: var(--detail);
+  font-weight: 600;
+  margin-top: 2px;
+}
+.progress-table thead th:nth-child(2) {
+  width: 27%;
+}
+.progress-table thead th:nth-child(3) {
+  width: 22%;
+}
+.progress-table thead th:nth-child(n + 4),
+.progress-table td[data-label] {
+  text-align: right;
+}
+.progress-table td[data-label] {
+  font-weight: 700;
+}
+.progress-table tr > :last-child {
+  padding-right: 26px;
+}
+.progress-table td.has-gain {
+  color: #10725d;
+}
+.progress-table td:last-child {
+  color: var(--detail);
+}
+.progress-course button {
+  padding: 4px;
+  justify-content: flex-start;
+  text-align: left;
+  overflow-wrap: anywhere;
+  gap: 10px;
+}
+.progress-course button > svg {
+  color: #8986a1;
+}
+.progress-course .badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+}
+.progress-course .badge svg {
+  width: 17px;
+  height: 17px;
+}
+.progress-completed .line {
+  font-size: 12px;
+  color: var(--detail);
+  margin-bottom: 5px;
+}
+.progress-completed strong {
+  color: #383360;
+}
+.progress-completed .meter {
+  width: 100%;
+  height: 6px;
+  margin: 0;
+}
+.progress-help {
+  border-top: 1px solid var(--line);
+  padding: 15px 26px;
+}
+.progress-help summary {
+  color: #5644b9;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+.progress-help p {
+  margin: 10px 0;
+}
+.progress-item {
+  width: 100%;
+  text-align: left;
+  justify-content: space-between;
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.progress-item small {
+  font-size: 12px;
+}
+#goalDates {
+  color: #5141bc;
+  font-size: 14px;
+}
+@media (max-width: 1000px) {
+  .progress-top .card {
+    padding: 18px;
+  }
+  .progress-table :is(th, td) {
+    padding: 10px 8px;
+  }
+  .progress-table th:first-child {
+    padding-left: 18px;
+  }
+  .progress-table tr > :last-child {
+    padding-right: 18px;
+  }
+  .progress-head .switch button {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 850px) {
+  .progress-head {
+    margin-top: 22px;
+    margin-bottom: 14px;
+  }
+  .progress-head .switch {
+    margin-left: auto;
+  }
+  .progress-top {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .progress-results {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 28px;
+  }
+  .progress-results > .line {
+    grid-column: 1/-1;
+    margin-bottom: 0;
+  }
+  .progress-results .result-line {
+    border-top: 1px solid #e2e1f2;
+    padding: 8px 0;
+  }
+  .progress-table,
+  .progress-table tbody,
+  .progress-table tr {
+    display: block;
+  }
+  .progress-table thead {
+    display: none;
+  }
+  .progress-table tbody {
+    border-top: 1px solid var(--line);
+  }
+  .progress-table tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .progress-table tr + tr {
+    border-top: 1px solid var(--line);
+  }
+  .progress-table tr > :is(th, td) {
+    padding: 9px 18px;
+    border: none;
+  }
+  .progress-table th:first-child {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f8f8fc;
+    grid-column: 1/-1;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .progress-table th small {
+    margin: 0;
+  }
+  .progress-table th small + small {
+    margin-left: auto;
+  }
+  .progress-table .progress-other {
+    grid-column: 1/-1;
+  }
+  .progress-table .progress-course {
+    grid-column: span 2;
+  }
+  .progress-table .progress-completed {
+    align-self: center;
+  }
+  .progress-table td[data-label] {
+    text-align: left;
+    font-size: 14px;
+    padding-top: 0;
+  }
+  .progress-table td[data-label]::before {
+    display: block;
+    content: attr(data-label);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--detail);
+  }
+  .progress-table td[data-label]:last-child {
+    text-align: right;
+  }
+  .progress-table td.has-gain,
+  .progress-table td[data-label="Приріст"] {
+    text-align: center;
+  }
+  .progress-heading,
+  .progress-help {
+    padding: 14px 18px;
+  }
+}
+@media (max-width: 680px) {
+  .progress-head h1 {
+    font-size: 25px;
+  }
+  .progress-head .switch {
+    width: 100%;
+  }
+  .progress-head .switch button {
+    flex: auto;
+    padding: 8px 4px;
+    font-size: 13px;
+  }
+  .progress-results {
+    display: block;
+  }
+  .progress-dates {
+    flex-wrap: wrap;
+    margin-right: 0;
+    font-size: 13px;
+  }
+  .progress-dates .prevnext b {
+    min-width: 0;
+    padding: 0 3px;
+  }
+  .progress-dates .prevnext .icon {
+    width: 29px;
+  }
+  .progress-page h2 {
+    font-size: 18px;
+  }
+  .progress-heading {
+    gap: 6px;
+  }
+  .progress-heading button {
+    padding: 6px 8px;
+  }
+  .progress-head {
+    gap: 10px;
+  }
+  .progress-top .card,
+  .progress-heading,
+  .progress-help {
+    padding: 14px;
+  }
+  .progress-table tr > :is(th, td) {
+    padding: 9px 12px;
+  }
+  .progress-table .progress-course {
+    padding-right: 0;
+  }
+  .progress-course button {
+    font-size: 13px;
+    gap: 6px;
+    padding: 0;
+  }
+  .progress-completed .line {
+    font-size: 11px;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .result-line {
+    font-size: 13px;
+  }
+  .result-line b {
+    font-size: 16px;
+  }
+  .time-number b {
+    font-size: 28px;
+  }
+  .progress-table th:first-child {
+    gap: 4px 8px;
+    font-size: 14px;
+  }
+  .progress-table th small {
+    font-size: 11px;
+  }
+}

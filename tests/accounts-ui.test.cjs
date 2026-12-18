@@ -204,3 +204,28 @@ test("a failed guest copy cannot be sent inadvertently with the next edit", asyn
     guest[calendar],
   );
 });
+
+test("progress reads the signed-in profile without changes or guest leakage, then saves the goal only there", async (t) => {
+  const privateGuest = {
+    goalStart: "2020-01-10",
+    maps: { marks: { book: { fetch: "2020-01-10" } } },
+  };
+  const { click, requests, q, w } = await open(t, {
+    signedIn: true,
+    guest: { [calendar]: privateGuest },
+    onRequest: async (r) => ({ revision: r.body.revision + 1 }),
+  });
+  click("[data-a=progress-open]");
+  assert.match(
+    q("[data-course=book] .progress-completed").textContent,
+    /0 \/ 175/,
+  );
+  assert.equal(requests.length, 0);
+  click("[data-a=progress-goal]");
+  q("#progressGoal input").value = "2026-11-16";
+  q("#progressGoal").requestSubmit();
+  await next();
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].body.calendar.goalStart, "2026-11-16");
+  assert.deepEqual(JSON.parse(w.localStorage.getItem(calendar)), privateGuest);
+});

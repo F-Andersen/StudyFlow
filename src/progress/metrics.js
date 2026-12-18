@@ -93,6 +93,7 @@ const ProgressMetrics = (({ add, monday, navigate }) => {
       exercises: 0,
     };
     const activity = [];
+    let live = null;
     const group = (id) => {
       if (!groups.has(id))
         groups.set(id, {
@@ -121,7 +122,9 @@ const ProgressMetrics = (({ add, monday, navigate }) => {
           if (bar) g.periodMinutes += e.len;
         }
         if (!bar) continue;
-        const spent = seconds(s + "~" + e.id);
+        const ref = s + "~" + e.id;
+        const spent = seconds(ref);
+        if (db.active?.ref === ref) live = { ref, spent, group: g, bar };
         for (const target of [total, g, bar]) {
           target.planned += e.len;
           target.spent += spent;
@@ -198,6 +201,7 @@ const ProgressMetrics = (({ add, monday, navigate }) => {
         (g) => g.rows.length || g.planned || g.spent,
       ),
       activity,
+      live,
     };
   }
   return { interval, report };

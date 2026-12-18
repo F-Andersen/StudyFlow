@@ -1,4 +1,7 @@
 const paths = {
+  chart: "M3 3v18h18M8 16v-5m5 5V5m5 11V8",
+  target: "M20.9 11A9 9 0 1 1 13 3.1M17 12a5 5 0 1 1-5-5m0 5 9-9m-4 0v4h4",
+  practice: "M8 6h-3v15h14V6h-3M9 3h6v5H9zm0 11 2 2 4-5",
   route: "M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16",
   user: "M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1",
   cal: "M3 9h18M7 3v4m10-4v4M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 13h1m4 0h1m4 0h.1M7 17h1m4 0h1",

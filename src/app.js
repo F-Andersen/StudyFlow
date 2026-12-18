@@ -307,6 +307,7 @@ function boot() {
     if (!b) return;
     const a = b.dataset.a,
       id = b.dataset.id;
+    if (a.startsWith("progress-")) return ProgressUI.action(a, id);
     if (a.startsWith("map-")) return Roadmaps.action(a, id);
     if (a.startsWith("en-")) return EnglishUI.action(a, id, b);
     if (a === "now" && EnglishUI.isOpen()) {
@@ -450,6 +451,7 @@ function toggleTimer(ref) {
 function tick() {
   if (!db.active) return;
   Roadmaps.tick();
+  ProgressUI.tick();
   const ref = db.active.ref;
   const value = clock(seconds(ref));
   document.querySelectorAll("[data-counter]").forEach((n) => {

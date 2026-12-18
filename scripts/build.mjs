@@ -52,6 +52,8 @@ export function build() {
       "english/view",
       "roadmaps/topics",
       "roadmaps/view",
+      "progress/metrics",
+      "progress/view",
     ]
       .map((n) => read(n + ".js"))
       .join("\n;\n");
@@ -63,7 +65,8 @@ export function build() {
         read("styles.css") +
         read("english/styles.css") +
         read("accounts.css") +
-        read("roadmaps/styles.css"),
+        read("roadmaps/styles.css") +
+        read("progress/styles.css"),
     )
     .replace("/*CODE*/", () => js)
     .replace("<!--LICENSE-->", () => "<!--" + read("fonts/OFL.txt") + "-->");
