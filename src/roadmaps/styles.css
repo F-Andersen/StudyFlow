@@ -349,3 +349,27 @@
   line-height: 1.4;
   background: none;
 }
+.topic-practice {
+  margin: 12px 0 4px;
+  padding: 5px 0;
+  color: #52478f;
+  font-size: 13px;
+  text-align: left;
+}
+.topic-practice span {
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border: 1.5px solid #bcb6e0;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.topic-practice[aria-pressed="true"] {
+  color: #146f59;
+}
+.topic-practice[aria-pressed="true"] span {
+  color: white;
+  border-color: #18836a;
+  background: #18836a;
+}
