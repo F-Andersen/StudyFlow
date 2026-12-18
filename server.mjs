@@ -13,6 +13,8 @@ import {
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { devices } from "./sync/devices.mjs";
+import { sshTransport } from "./sync/transport.mjs";
 import { build } from "./scripts/build.mjs";
 
 const hash = (s) => createHash("sha256").update(s).digest("hex");
@@ -77,10 +79,12 @@ export function studyServer({
   html = build(),
   reader = null,
   openHarness = null,
+  syncTransport = null,
 }) {
   const page = html.replace(
     '<html lang="uk">',
     '<html lang="uk" data-accounts' +
+      (syncTransport ? " data-sync" : "") +
       (reader ? " data-reader" : "") +
       (openHarness ? " data-harness" : "") +
       ">",
@@ -90,6 +94,7 @@ export function studyServer({
     .replace(/\r\n?/g, "\n");
   const checksum = createHash("sha256").update(code).digest("base64");
   const db = openDatabase(path);
+  const sync = syncTransport ? devices(db, syncTransport, now) : null;
   const find = db.prepare("SELECT id, salt, digest FROM users WHERE email=?");
   const signup = db.prepare(
     "INSERT INTO users (email,salt,digest) VALUES (?,?,?) ON CONFLICT(email) DO NOTHING",
@@ -210,6 +215,8 @@ export function studyServer({
       // Read a pending write before checking its session, even for slow clients.
       const data =
         route === "PUT /api/progress" ? await body(req, 2 * 1024 * 1024) : null;
+      const deviceRequest =
+        route === "POST /api/sync" && sync ? await body(req, 4096) : null;
       const account = session.get(key, now());
       const binding = hash("tab:" + key);
       if (route === "GET /api/session") {
@@ -217,6 +224,7 @@ export function studyServer({
           200,
           account
             ? {
+                ...(sync?.linked(account.id) ? { linked: true } : {}),
                 email: account.email,
                 binding,
                 revision: account.revision,
@@ -224,6 +232,23 @@ export function studyServer({
               }
             : null,
         );
+      }
+      if (deviceRequest) {
+        if (!account || req.headers["x-studyflow-session"] !== binding)
+          fail(401, "expired");
+        try {
+          return send(
+            200,
+            await sync.handle({
+              account,
+              data: deviceRequest,
+              session: () => session.get(key, now()),
+            }),
+          );
+        } catch (e) {
+          if (e.sync) fail(e.message === "offline" ? 503 : 409, e.message);
+          throw e;
+        }
       }
       if (route === "POST /api/learnharness" && openHarness) {
         if (!account || req.headers["x-studyflow-session"] !== binding)
@@ -292,7 +317,19 @@ export function localResources() {
 if (fileURLToPath(import.meta.url) === process.argv[1]) {
   const dir = join(homedir(), ".studyflow");
   mkdirSync(dir, { recursive: true, mode: 0o700 });
+  const config = join(dir, "sync.json");
+  let syncTransport = null;
+  if (existsSync(config)) {
+    try {
+      syncTransport = sshTransport(JSON.parse(readFileSync(config, "utf8")));
+    } catch {
+      console.warn(
+        "Налаштування синхронізації не прочитано. Працює локальний режим.",
+      );
+    }
+  }
   const app = studyServer({
+    syncTransport,
     path: join(dir, "studyflow.sqlite"),
     ...localResources(),
   });
