@@ -2,7 +2,14 @@ import { createServer } from "node:http";
 import { DatabaseSync } from "node:sqlite";
 import { createHash, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
-import { chmodSync, mkdirSync } from "node:fs";
+import { execFile } from "node:child_process";
+import {
+  chmodSync,
+  mkdirSync,
+  existsSync,
+  readFileSync,
+  lstatSync,
+} from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -64,10 +71,19 @@ function openDatabase(path) {
 }
 
 // A fresh database contains no accounts. Only explicit registration creates one.
-export function studyServer({ path, now = Date.now, html = build() }) {
+export function studyServer({
+  path,
+  now = Date.now,
+  html = build(),
+  reader = null,
+  openHarness = null,
+}) {
   const page = html.replace(
     '<html lang="uk">',
-    '<html lang="uk" data-accounts>',
+    '<html lang="uk" data-accounts' +
+      (reader ? " data-reader" : "") +
+      (openHarness ? " data-harness" : "") +
+      ">",
   );
   const code = page
     .match(/<script>([\s\S]+?)<\/script>/)[1]
@@ -154,6 +170,15 @@ export function studyServer({ path, now = Date.now, html = build() }) {
       )
         fail(403, "origin");
       const route = req.method + " " + req.url;
+      if (route === "GET /book" && reader) {
+        // Keep the separate offline reader isolated from account storage and cookies.
+        res.setHeader(
+          "Content-Security-Policy",
+          "sandbox allow-scripts allow-downloads allow-modals; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; worker-src blob:; frame-ancestors 'none'; form-action 'none'; base-uri 'none'",
+        );
+        res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+        return res.end(reader);
+      }
       if (route === "GET /" || route === "GET /index.html") {
         res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
         return res.end(page);
@@ -200,6 +225,12 @@ export function studyServer({ path, now = Date.now, html = build() }) {
             : null,
         );
       }
+      if (route === "POST /api/learnharness" && openHarness) {
+        if (!account || req.headers["x-studyflow-session"] !== binding)
+          fail(401, "expired");
+        await openHarness();
+        return send(200, { ok: true });
+      }
       if (route === "POST /api/logout") {
         if (account && req.headers["x-studyflow-session"] !== binding)
           fail(401, "expired");
@@ -235,10 +266,36 @@ export function studyServer({ path, now = Date.now, html = build() }) {
   return server;
 }
 
+export function localResources() {
+  const book = new URL("../JavaScript-offline.html", import.meta.url);
+  const nativeApp = "/Applications/LearnHarness.app";
+  const resources = {};
+  try {
+    const entry = lstatSync(book);
+    if (entry.isFile() && entry.size < 40 * 1024 * 1024) {
+      const bytes = readFileSync(book);
+      if (
+        bytes.subarray(0, 256).includes("JS · Читальня") &&
+        bytes.includes("const BOOK=")
+      )
+        resources.reader = bytes;
+    }
+  } catch {
+    /* The local book is optional. */
+  }
+  if (process.platform === "darwin" && existsSync(nativeApp))
+    resources.openHarness = () =>
+      promisify(execFile)("/usr/bin/open", [nativeApp]);
+  return resources;
+}
+
 if (fileURLToPath(import.meta.url) === process.argv[1]) {
   const dir = join(homedir(), ".studyflow");
   mkdirSync(dir, { recursive: true, mode: 0o700 });
-  const app = studyServer({ path: join(dir, "studyflow.sqlite") });
+  const app = studyServer({
+    path: join(dir, "studyflow.sqlite"),
+    ...localResources(),
+  });
   app.listen(8734, "127.0.0.1", () =>
     console.log("StudyFlow · http://127.0.0.1:8734/"),
   );

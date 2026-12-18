@@ -303,6 +303,17 @@ const Accounts = (() => {
     badge,
     attach,
     enabled,
+    async openHarness() {
+      try {
+        await request("learnharness", {});
+      } catch (e) {
+        toast(
+          e.code === "expired"
+            ? errorText(e.code)
+            : "Не вдалося відкрити LearnHarness на цьому комп’ютері.",
+        );
+      }
+    },
     authenticated: () => !!user,
   };
 })();
