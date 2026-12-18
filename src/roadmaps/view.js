@@ -140,7 +140,8 @@ const Roadmaps = (() => {
     if (!p) return home();
     const s = summary(p),
       t = findTopic(p, focus) || active(p),
-      ok = !!marks(p.id)[t.id];
+      ok = !!marks(p.id)[t.id],
+      practiced = !!state().practice?.[p.id]?.[t.id];
     const sessions = plan(today()).filter((e) =>
       p.k === "other" ? e.mapId === p.id : e.k === p.k,
     );
@@ -159,6 +160,7 @@ const Roadmaps = (() => {
       <div class="kicker">ТЕМА ${p.topics.indexOf(t) + 1} · ${ok ? "ЗАВЕРШЕНО" : active(p).id === t.id ? "ПОТОЧНА" : "ДЛЯ ВИВЧЕННЯ"}</div>
       <h2>${esc(t.title)}</h2>
       <p>${esc(t.goal || "Прочитай матеріал, відтвори приклад самостійно й поясни результат своїми словами.")}</p>
+      <button type="button" class="topic-practice" data-a="map-practice" data-id="${esc(t.id)}" aria-pressed="${practiced}"><span>${practiced ? ic("check", 15) : ""}</span>Практичне завдання виконано</button>
       <div class="route-actions">${resources(p, t)}</div>
       <label>На чому зупинився<textarea id="route-note" maxlength="1000" rows="2" placeholder="Що варто повторити?">${esc(state().notes?.[p.id]?.[t.id])}</textarea></label>
       <div class="route-actions">${btn("map-note", "Зберегти нотатку", "plain", t.id)}${!ok && active(p).id !== t.id ? btn("map-pin", "Вчити далі", "plain", t.id) : ""}</div>
@@ -239,6 +241,16 @@ const Roadmaps = (() => {
       store({ pins: { ...state().pins, [p.id]: id } });
       focus = id;
     }
+    if (a === "map-practice") {
+      const practice = { ...state().practice };
+      const dates = { ...practice[p.id] };
+      if (dates[id]) delete dates[id];
+      else dates[id] = today();
+      store({ practice: { ...practice, [p.id]: dates } });
+      render();
+      $(".topic-practice")?.focus({ preventScroll: true });
+      return;
+    }
     if (a === "map-check") {
       const next = { ...marks(p.id) },
         pins = { ...state().pins };
@@ -275,7 +287,7 @@ const Roadmaps = (() => {
           ...state(),
           custom: state().custom.filter((r) => r.id !== p.id),
         };
-        for (const k of ["marks", "notes", "pins"])
+        for (const k of ["marks", "notes", "practice", "pins"])
           if (result[k]) delete result[k][p.id];
         set("maps", result);
         change("");
@@ -330,7 +342,7 @@ const Roadmaps = (() => {
       };
       if (p) {
         const ids = new Set(existing.map((t) => t.id));
-        for (const k of ["marks", "notes"])
+        for (const k of ["marks", "notes", "practice"])
           next[k] = {
             ...state()[k],
             [p.id]: Object.fromEntries(
@@ -350,6 +362,8 @@ const Roadmaps = (() => {
   }
   return {
     page,
+    paths,
+    change,
     attach,
     action,
     route,

@@ -148,3 +148,44 @@ test("recommendations match each subject and never expose an account to an exter
   act("map-open", "py");
   assert.equal(q(".suggested a").hostname, "cs50.harvard.edu");
 });
+
+test("practice is independent from topic completion, survives reload and can be undone", (t) => {
+  const a = page(t);
+  a.act("map-all");
+  a.act("map-open", "mdn");
+  a.act("map-practice", "Introduction");
+  assert.equal(a.q(".topic-practice").getAttribute("aria-pressed"), "true");
+  assert.match(a.q(".topic-panel").textContent, /0 \/ 28/);
+  const b = page(t, a.read());
+  b.act("map-all");
+  b.act("map-open", "mdn");
+  assert.equal(b.q(".topic-practice").getAttribute("aria-pressed"), "true");
+  b.act("map-check", "Introduction");
+  b.act("map-topic", "Introduction");
+  b.act("map-practice", "Introduction");
+  assert.match(b.q(".topic-panel").textContent, /1 \/ 28/);
+  assert.deepEqual(b.read().maps.practice.mdn, {});
+});
+test("custom course keeps practice by topic ID and removes orphan marks", (t) => {
+  const { act, q, read } = page(t);
+  act("map-all");
+  act("map-create");
+  q("#courseEdit").elements.title.value = "Docker";
+  q("#courseEdit").elements.topics.value = "Images\nContainers";
+  q("#courseEdit").requestSubmit();
+  act("map-practice");
+  const course = read().maps.custom[0];
+  const dates = () => read().maps.practice[course.id];
+  const first = dates();
+  assert.ok(first[course.topics[0].id]);
+  for (const topics of ["Containers\nImages", "Containers"]) {
+    act("map-edit");
+    q("#courseEdit").elements.topics.value = topics;
+    q("#courseEdit").requestSubmit();
+    assert.deepEqual(dates(), topics === "Containers" ? {} : first);
+  }
+  act("map-practice");
+  act("map-edit");
+  act("map-remove");
+  assert.equal(dates(), undefined);
+});
