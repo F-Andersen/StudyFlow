@@ -637,3 +637,35 @@
     flex-wrap: wrap;
   }
 }
+.progress-empty {
+  display: flex;
+  align-items: baseline;
+  gap: 4px 10px;
+  flex-wrap: wrap;
+}
+#goalDates .line {
+  margin-top: 6px;
+  color: #383659;
+}
+#goalDates .line span {
+  overflow-wrap: anywhere;
+}
+#goalDates .line b {
+  flex-shrink: 0;
+}
+.goal-note {
+  font-size: 13px;
+  margin-top: 14px;
+}
+@media (max-width: 410px) {
+  .top .tabs {
+    align-items: stretch;
+  }
+  .top .tabs button {
+    justify-content: flex-start;
+    font-size: 11px;
+  }
+  .progress-completed .line {
+    font-size: 10px;
+  }
+}
