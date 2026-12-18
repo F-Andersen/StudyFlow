@@ -7,10 +7,10 @@ const { join } = require("node:path");
 const { tmpdir } = require("node:os");
 const { rm } = require("node:fs/promises");
 
-async function setup(t, file = ":memory:") {
+async function setup(t, file = ":memory:", resources = {}) {
   const { studyServer } = await import("../server.mjs");
   let instant = Date.now();
-  const app = studyServer({ path: file, now: () => instant });
+  const app = studyServer({ path: file, now: () => instant, ...resources });
   app.listen(0, "127.0.0.1");
   await once(app, "listening");
   const origin = "http://127.0.0.1:" + app.address().port;
@@ -154,4 +154,26 @@ test("accounts persist after restart without storing plaintext passwords or raw 
   assert(!bytes.includes(cookie.split("=")[1]));
   const restored = await setup(t, file);
   assert.equal((await restored.client()("login", data)).status, 200);
+});
+test("optional resources expose only the reader and require a bound session for the fixed launcher", async (t) => {
+  let calls = 0;
+  const { origin, client } = await setup(t, ":memory:", {
+    reader: "article",
+    openHarness: (...args) => {
+      assert.deepEqual(args, []);
+      calls++;
+    },
+  });
+  const book = await fetch(origin + "/book");
+  assert.equal(await book.text(), "article");
+  const policy = book.headers.get("content-security-policy");
+  assert.match(policy, /sandbox allow-scripts/);
+  assert(!policy.includes("allow-same-origin"));
+  const guest = client();
+  assert.equal((await guest("learnharness", {})).status, 401);
+  await guest("register", creds());
+  assert.equal((await guest("learnharness", {})).status, 401);
+  await guest("session");
+  assert.equal((await guest("learnharness", {})).status, 200);
+  assert.equal(calls, 1);
 });
