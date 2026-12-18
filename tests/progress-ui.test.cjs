@@ -156,3 +156,45 @@ test("active clock updates both total and subject without counting paused time t
   act("prev");
   assert.equal(q(".time-number b").textContent, "00:00:00");
 });
+
+test("chart buckets drill down to the selected day and its calendar, including time above plan", (t) => {
+  const { act, q, w } = open(t, {
+    blank: true,
+    ["d." + now]: [session],
+    ["seconds." + now + "~a"]: 10800,
+  });
+  const count = () => w.document.querySelectorAll(".time-bar").length;
+  assert.equal(count(), 7);
+  const col = q(".time-bar.present");
+  assert.match(col.title, /03:00:00/);
+  assert.ok(
+    parseFloat(col.querySelector(".recorded").style.height) >
+      parseFloat(col.querySelector(".budget").style.height),
+  );
+  act("mode", "goal");
+  assert.equal(count(), 6);
+  act("mode", "month");
+  assert.ok(count() >= 4 && count() <= 6);
+  q(".time-bar.present").click();
+  act("day", now);
+  assert.equal(q(".time-number b").textContent, "03:00:00");
+  assert.ok(q(".daily-bars"));
+  act("calendar");
+  assert.equal(q(".taskinfo").dataset.id, now + "~a");
+});
+test("the chart catches up after a minute tick and leaves keyboard focus intact", (t) => {
+  const start = new Date(now + "T00:00:00").valueOf();
+  const { q, w, act } = open(t, {
+    blank: true,
+    ["d." + now]: [session],
+    active: { ref: now + "~a", start },
+  });
+  w.Date.now = () => start + 55000;
+  act("mode", "week");
+  q(".time-bar.present").focus();
+  w.Date.now = () => start + 135000;
+  w.eval("tick()");
+  w.eval("tick()");
+  assert.match(q(".time-bar.present").title, /00:02:15/);
+  assert.equal(w.document.activeElement, q(".time-bar.present"));
+});

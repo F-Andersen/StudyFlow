@@ -53,6 +53,7 @@ export function build() {
       "roadmaps/topics",
       "roadmaps/view",
       "progress/metrics",
+      "progress/chart",
       "progress/view",
     ]
       .map((n) => read(n + ".js"))

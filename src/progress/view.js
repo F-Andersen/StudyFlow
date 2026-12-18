@@ -61,9 +61,10 @@ const ProgressUI = (() => {
     const metric = (icon, label, value) =>
       `<div class="result-line">${ic(icon, 18)}<span>${label}</span><b>${value}</b></div>`;
     return `<div class="progress-top">
-       <section class="card progress-time"><h2>Час навчання</h2>
+       <section class="card progress-time"><div class="line"><h2>Час навчання</h2>
+       ${t.sessions && mode !== "day" ? '<span class="chart-key"><i class="budget"></i>План <i class="recorded"></i>Факт</span>' : ""}</div>
        <div class="time-number">${timeText(t)} <span>із ${fmt(t.planned)} у плані</span></div>
-       ${t.sessions ? meter(t.spent, t.planned * 60) : `<p>На цей період немає навчальних занять.</p>${btn("progress-calendar", ic("cal", 16) + "Відкрити календар", "soft")}`}
+       ${t.sessions ? `<div id="progressChart">${ProgressChart.render(report.bars, mode, rangeLabel)}</div>` : `<p>На цей період немає навчальних занять.</p>${btn("progress-calendar", ic("cal", 16) + "Відкрити календар", "soft")}`}
        </section>
        <section class="card progress-results"><div class="line"><h2>Результати</h2>${btn("progress-log", "Деталі" + ic("next", 16), "plain")}</div>
        ${metric("cal", "Виконано занять", t.done + " / " + t.sessions)}
@@ -159,6 +160,13 @@ const ProgressUI = (() => {
       return EnglishUI.leave("progress");
     }
     if (a === "progress-log") return log();
+    if (a === "progress-bar")
+      return ProgressChart.details(report.bars[+id], rangeLabel);
+    if (a === "progress-day") {
+      anchor = id;
+      mode = "day";
+      dlg.close();
+    }
     if (a === "progress-item") {
       const e = report.activity[+id];
       if (e.kind === "lesson") return EnglishUI.action("en-result", e.topic);
@@ -188,6 +196,21 @@ const ProgressUI = (() => {
   function tick() {
     if (!report?.live || !$(".progress-page")) return;
     const value = seconds(report.live.ref);
+    // Don't replace a focused button on each timer tick.
+    const chart = $("#progressChart");
+    const live = report.live;
+    if (chart && Math.floor(value / 60) !== Math.floor(live.spent / 60)) {
+      live.bar.spent += value - live.spent;
+      live.spent = value;
+      const focus =
+        chart.contains(document.activeElement) &&
+        document.activeElement.dataset.id;
+      chart.innerHTML = ProgressChart.render(report.bars, mode, rangeLabel);
+      if (focus !== false)
+        chart
+          .querySelector('[data-id="' + focus + '"]')
+          ?.focus({ preventScroll: true });
+    }
     document
       .querySelectorAll("[data-live-offset]")
       .forEach(

@@ -443,3 +443,197 @@
     font-size: 11px;
   }
 }
+
+.chart-key,
+.chart-key i {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.chart-key {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--detail);
+}
+.chart-key i {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  margin-left: 7px;
+}
+.progress-time .budget {
+  background: #d7d4fa;
+}
+.progress-time .recorded {
+  background: #6553df;
+}
+.study-chart {
+  position: relative;
+  display: flex;
+  margin: 22px 0 26px 58px;
+  height: 122px;
+}
+.chart-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.chart-grid > span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed #e2e2ec;
+}
+.chart-grid > span:last-child {
+  border-top-style: solid;
+}
+.chart-grid small {
+  position: absolute;
+  right: calc(100% + 9px);
+  top: 0;
+  white-space: nowrap;
+  font-size: 11px;
+  transform: translateY(-50%);
+  font-weight: 600;
+}
+.time-bar {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  border-radius: 8px 8px 0 0;
+}
+.time-columns {
+  height: 100%;
+  display: flex;
+  gap: 4px;
+  width: 68%;
+  max-width: 46px;
+  align-items: flex-end;
+}
+.time-columns i {
+  flex: 1;
+  border-radius: 5px 5px 0 0;
+}
+.time-bar:hover,
+.time-bar:focus-visible {
+  background: #edeafb55;
+  z-index: 1;
+}
+.axis-name {
+  position: absolute;
+  top: calc(100% + 6px);
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--detail);
+  padding: 2px 4px;
+  white-space: nowrap;
+}
+.present .axis-name {
+  color: #5241bf;
+  background: #ebe9ff;
+  border-radius: 5px;
+  font-weight: 800;
+}
+.bar-value {
+  position: absolute;
+  top: 0;
+  white-space: nowrap;
+  background: #272844;
+  color: white;
+  border-radius: 8px;
+  transform: translateY(-55%);
+  padding: 5px 9px;
+  display: none;
+  font-size: 12px;
+  pointer-events: none;
+}
+.time-bar:first-of-type .bar-value {
+  left: -22px;
+}
+.time-bar:last-of-type .bar-value {
+  right: -8px;
+}
+.time-bar:is(:hover, :focus-visible) .bar-value {
+  display: block;
+}
+.daily-bars {
+  margin: 22px 0 0;
+}
+.daily-bars > div {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 12px 0;
+  color: var(--detail);
+  font-size: 13px;
+  font-weight: 650;
+}
+.daily-bars > div span:first-child {
+  width: 40px;
+}
+.time-rail {
+  flex: 1;
+  background: #f2f2fa;
+  height: 16px;
+  border-radius: 5px;
+}
+.time-rail i {
+  height: 100%;
+  display: block;
+  border-radius: 5px;
+}
+.chart-day {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  text-align: right;
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.chart-day span {
+  margin-right: auto;
+  text-align: left;
+}
+@media (max-width: 600px) {
+  .study-chart {
+    margin-left: 43px;
+    height: 115px;
+  }
+  .chart-key {
+    font-size: 11px;
+    gap: 3px;
+  }
+  .chart-key i {
+    width: 9px;
+    height: 9px;
+    margin-left: 3px;
+  }
+  .time-columns {
+    gap: 2px;
+    width: 74%;
+  }
+  .time-columns i {
+    border-radius: 3px 3px 0 0;
+  }
+  .axis-name,
+  .chart-grid small {
+    font-size: 10px;
+  }
+  .chart-grid small {
+    right: calc(100% + 5px);
+  }
+  .bar-value {
+    font-size: 10px;
+    padding: 5px;
+  }
+  .time-bar:nth-of-type(2) .bar-value {
+    left: -28px;
+  }
+  .time-bar:nth-last-child(2) .bar-value {
+    right: -20px;
+  }
+  .progress-time .line {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+}
