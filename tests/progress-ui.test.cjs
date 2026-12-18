@@ -1,0 +1,158 @@
+const { test, before } = require("node:test");
+const assert = require("node:assert/strict");
+const { JSDOM, VirtualConsole } = require("jsdom");
+const { day, add } = require("../src/calendar");
+const calendarKey = "studyflow.calendar.v1",
+  englishKey = "studyflow.english.v1";
+const now = day(new Date());
+const session = { k: "js", id: "a", len: 90, time: "11:00", title: "" };
+let html;
+before(async () => {
+  html = (await import("../scripts/build.mjs")).build();
+});
+function open(t, calendar = { blank: true }, english = {}) {
+  const errors = [];
+  const dom = new JSDOM(html, {
+    url: "http://localhost:8734/",
+    runScripts: "dangerously",
+    virtualConsole: new VirtualConsole().on("jsdomError", (e) =>
+      errors.push(e.cause || e.message),
+    ),
+    beforeParse(w) {
+      w.localStorage.setItem(calendarKey, JSON.stringify(calendar));
+      w.localStorage.setItem(englishKey, JSON.stringify(english));
+      w.HTMLDialogElement.prototype.showModal = function () {
+        this.open = true;
+      };
+      w.HTMLDialogElement.prototype.close = function () {
+        this.open = false;
+      };
+    },
+  });
+  const w = dom.window;
+  const q = (s) => w.document.querySelector(s);
+  t.after(() => {
+    w.close();
+    assert.deepEqual(errors, []);
+  });
+  const click = (s) => {
+    const el = q(s);
+    assert.ok(el, s);
+    el.click();
+    assert.deepEqual(errors, []);
+  };
+  const act = (a, id) =>
+    click(
+      '[data-a="progress-' + a + '"]' + (id ? '[data-id="' + id + '"]' : ""),
+    );
+  act("open");
+  return {
+    q,
+    click,
+    act,
+    w,
+    read: () => JSON.parse(w.localStorage.getItem(calendarKey)),
+  };
+}
+test("viewing an empty report is read-only and date controls return to the calendar", (t) => {
+  const { q, click, act, read } = open(t);
+  assert.equal(q(".tabs .active").textContent, "Прогрес");
+  assert.equal(q(".time-number b").textContent, "00:00:00");
+  assert.equal(q('[data-course="book"] td:last-child').textContent, "—");
+  act("mode", "day");
+  act("prev");
+  assert.ok(q("[data-a=progress-now]"));
+  act("now");
+  act("mode", "month");
+  act("next");
+  act("mode", "goal");
+  assert.equal(q("[data-a=progress-prev]"), null);
+  assert.deepEqual(read(), { blank: true });
+  act("calendar");
+  assert.ok(q(".plan"));
+  click("[data-a=progress-open]");
+  click('[data-course="en"] button');
+  assert.ok(q(".language"));
+});
+test("plan changes are saved, reversible, and never overwrite existing time or marks", (t) => {
+  const calendar = {
+    blank: true,
+    ["d." + now]: [session],
+    ["seconds." + now + "~a"]: 600,
+    maps: { marks: { book: { fetch: now } } },
+  };
+  const { q, act, read } = open(t, calendar);
+  act("mode", "day");
+  assert.equal(q('[data-group="js"] th b').textContent, "00:10:00");
+  assert.equal(q('[data-course="book"] .has-gain').textContent, "+0,57%");
+  assert.equal(q('[data-course="book"] td:last-child').textContent, "+100%");
+  act("goal");
+  q("#progressGoal input").value = add(now, 1);
+  q("#progressGoal").requestSubmit();
+  assert.equal(q('[data-course="book"] td:last-child').textContent, "—");
+  assert.deepEqual(read(), { ...calendar, goalStart: add(now, 1) });
+  const b = open(t, read());
+  b.act("goal");
+  assert.equal(b.q("#progressGoal input").value, add(now, 1));
+  b.act("reset");
+  assert.deepEqual(b.read(), calendar);
+});
+test("activity links open the exact topic and count practice independently", (t) => {
+  const { q, act, click } = open(t, {
+    blank: true,
+    maps: { practice: { book: { closure: now } } },
+  });
+  assert.equal(
+    q('[data-course="book"] [data-label="Практика"]').textContent,
+    "1",
+  );
+  assert.equal(
+    q('[data-course="book"] [data-label="Приріст"]').textContent,
+    "0%",
+  );
+  act("log");
+  assert.match(q(".progress-item").textContent, /Практика/);
+  act("item");
+  assert.ok(q('[data-a="map-practice"][data-id="closure"]'));
+  click(".topic-panel [data-a=map-check]");
+  act("open");
+  assert.equal(q("[data-course=book] .has-gain").textContent, "+0,57%");
+  act("log");
+  assert.equal(q("dialog").querySelectorAll(".progress-item").length, 2);
+});
+test("English lesson results come from the current profile and respond to guest tab updates", (t) => {
+  const english = {
+    finished: {
+      1: { date: now, total: 14, correct: 13, seed: 7, remaining: [] },
+    },
+  };
+  const { w, q, act } = open(t, undefined, english);
+  assert.equal(
+    q('[data-course=en] [data-label="Практика"]').textContent,
+    "13 / 14",
+  );
+  w.dispatchEvent(new w.StorageEvent("storage", { key: englishKey }));
+  assert.ok(q(".progress-page"));
+  act("log");
+  act("item");
+  assert.match(q(".en-end h2").textContent, /13 з 14/);
+});
+test("active clock updates both total and subject without counting paused time twice", (t) => {
+  const start = new Date(now + "T12:00:00").valueOf();
+  const { w, q, click, act } = open(t, {
+    blank: true,
+    ["d." + now]: [session],
+    ["seconds." + now + "~a"]: 10,
+    active: { ref: now + "~a", start },
+  });
+  w.Date.now = () => start + 30000;
+  act("mode", "day");
+  w.Date.now = () => start + 35000;
+  w.eval("tick()");
+  for (const selector of [".time-number b", "[data-group=js] th b"])
+    assert.equal(q(selector).textContent, "00:00:45");
+  click(".tools .running");
+  assert.equal(q(".time-number b").textContent, "00:00:45");
+  act("prev");
+  assert.equal(q(".time-number b").textContent, "00:00:00");
+});

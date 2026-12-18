@@ -362,6 +362,8 @@ const Roadmaps = (() => {
   }
   return {
     page,
+    paths,
+    change,
     attach,
     action,
     route,
