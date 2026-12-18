@@ -290,3 +290,22 @@ test("a voice sample is available only for the current question", async (t) => {
   assert.deepEqual(mic.revoked, ["blob:recording"]);
   assert.equal(q("#playback audio"), null);
 });
+test("replays preserve the date and graded score of the original completed lesson", (t) => {
+  const state = E.blank(),
+    seed = 7;
+  const first = { date: "2021-01-02", correct: 9, total: 14 };
+  state.finished[1] = { ...first, seed, remaining: [] };
+  for (let i = 0; i < 2; i++) {
+    const tasks = E.buildTasks(course[0], seed);
+    assert.equal(tasks.at(-1).type, "speak");
+    state.attempts[1] = { ...E.newAttempt(seed), index: tasks.length - 1 };
+    const a = load(t, { [englishKey]: state, [calKey]: { blank: true } });
+    a.act("course");
+    a.act("learn", 1);
+    a.act("sample");
+    a.act("next");
+    state.finished = a.read().finished;
+    assert.equal(state.finished[1].date, day(new Date()));
+    assert.deepEqual(state.finished[1].firstResult, first);
+  }
+});

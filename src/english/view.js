@@ -361,7 +361,12 @@ const EnglishUI = (() => {
       attempt.index++;
       if (attempt.index === tasks.length) {
         const result = E.result(tasks, attempt);
+        // Replaying a lesson updates its score, but cannot earn the same lesson twice.
+        const previous = state.finished[current];
+        const { date, correct, total } =
+          previous?.firstResult ?? previous ?? {};
         state.finished[current] = {
+          ...(date ? { firstResult: { date, correct, total } } : {}),
           ...result,
           remaining: result.missed,
           seed: attempt.seed,
